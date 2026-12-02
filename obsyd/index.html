@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Obsyd — GPU compute for AI agents</title>
+<meta name="description" content="GPU compute for AI agents. 46 clouds, x402 payments, on-chain receipts. 0% emissions." />
+<meta property="og:title" content="Obsyd — GPU compute for AI agents" />
+<meta property="og:description" content="GPU compute for AI agents. 46 clouds, x402 payments, on-chain receipts. 0% emissions." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Obsyd" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#08090b" />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>(function(){var d=document.documentElement;try{if(!sessionStorage.getItem("obsyd-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("intro");if(sessionStorage.getItem("obsyd-curtain")){d.classList.add("curtain");sessionStorage.removeItem("obsyd-curtain")}}catch(e){}})();(function(){var t="dark";try{var s=localStorage.getItem("obsyd-theme");if(s==="dark"||s==="light")t=s}catch(e){}document.documentElement.dataset.theme=t})();</script>
+<link rel="stylesheet" href="assets/obsyd.css" />
+</head>
+<body data-page="index">
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"><path d="M32 7 52 19.5v25L32 57 12 44.5v-25Z"/><path d="M32 7v21M12 19.5 32 28l20-8.5M32 28v29" opacity=".5"/></g><path d="M32 28 52 19.5v25L32 57Z" fill="currentColor" opacity=".25"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-code" viewBox="0 0 16 16"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-ne" viewBox="0 0 16 16"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sq" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="6" y="6" width="4" height="4" rx=".8" fill="currentColor"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8.5" height="8.5" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 10.5V3.6C3 3 3.4 2.5 4 2.5h6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="14" y="14" width="36" height="36" rx="4"/><rect x="23" y="23" width="18" height="18" rx="2"/><path d="M22 6v8M32 6v8M42 6v8M22 50v8M32 50v8M42 50v8M6 22h8M6 32h8M6 42h8M50 22h8M50 32h8M50 42h8"/></g></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="intro" aria-hidden="true"><div class="in-box"><svg class="in-logo"><use href="#logo"/></svg><div class="in-word">Obsyd</div><div class="in-bar"><i></i></div><div class="in-row"><span>GPU compute for AI agents</span><span id="in-pct">0%</span></div></div></div>
+<div id="curtain" aria-hidden="true"><svg><use href="#logo"/></svg></div>
+
+<header class="hdr" id="hdr"><div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div><div class="wrap">
+  <a class="brand" href="index.html"><svg aria-hidden="true"><use href="#logo"/></svg>Obsyd<span class="ver">v1</span></a>
+  <nav class="nav-links" id="nav-links" aria-label="Main">
+    <a href="gpus.html">GPUs</a><a href="pricing.html">Pricing</a><a href="developers.html">Developers</a><a href="sandbox.html">Sandbox</a><a href="token.html">Token</a><a href="docs/index.html">Docs</a>
+    <a class="in-menu" href="#" data-link="app">Open app</a>
+  </nav>
+  <div class="nav-right">
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch theme" title="Switch theme"><svg class="ico-moon" width="17" height="17"><use href="#i-moon"/></svg><svg class="ico-sun" width="17" height="17"><use href="#i-sun"/></svg></button>
+    <a class="btn btn-outline btn-sm" href="token.html">BUY $OBSYD</a>
+    <a class="btn btn-primary btn-sm magnetic" href="#" data-link="app">Open app</a>
+    <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+</div></header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="top">
+  <canvas id="planet" aria-hidden="true"></canvas>
+  <div class="shapes" aria-hidden="true">
+    <div class="shape s1" data-depth="26"><svg viewBox="0 0 140 180"><defs><linearGradient id="gs1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9fd3e3"/><stop offset=".45" stop-color="#5d9fb5"/><stop offset="1" stop-color="#2c5f72"/></linearGradient></defs><path d="M38 10h30a62 62 0 0 1 0 124H38a12 12 0 0 1-12-12v-26a12 12 0 0 1 12-12h28a12 12 0 0 0 0-24H38a12 12 0 0 1-12-12V22a12 12 0 0 1 12-12Z" fill="url(#gs1)" transform="translate(6 18)"/><path d="M44 28h30a62 62 0 0 1 58 40" fill="none" stroke="#e3f6fb" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="shape s2" data-depth="40"><svg viewBox="0 0 74 94"><defs><linearGradient id="gs2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e6e4dd"/><stop offset="1" stop-color="#b9b6ad"/></linearGradient></defs><path d="M14 6h40c8 0 14 6 13 14l-4 58c-1 8-7 12-14 12H18c-8 0-13-5-12-13l-4-57C1 12 6 6 14 6Z" fill="url(#gs2)"/><path d="M14 10h38" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <div class="shape s3" data-depth="18"><svg viewBox="0 0 110 110"><defs><radialGradient id="gs3" cx=".4" cy=".35"><stop offset="0" stop-color="#d8f3fb"/><stop offset=".6" stop-color="#8fd9ef"/><stop offset="1" stop-color="#3b8aa6"/></radialGradient></defs><circle cx="55" cy="55" r="50" fill="#5d9fb5" fill-opacity=".35"/><circle cx="55" cy="55" r="50" fill="none" stroke="#8fd9ef" stroke-opacity=".3"/><circle cx="55" cy="50" r="22" fill="url(#gs3)"/></svg></div>
+    <div class="shape s4" data-depth="30"><svg viewBox="0 0 90 70"><defs><linearGradient id="gs4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a8dcea"/><stop offset="1" stop-color="#2f6a80"/></linearGradient></defs><path d="M45 4 86 64H4Z" fill="url(#gs4)" stroke-linejoin="round"/><path d="M45 4 60 64H4Z" fill="#ffffff" fill-opacity=".18"/></svg></div>
+    <div class="shape s5" data-depth="55"><svg viewBox="0 0 44 44"><defs><radialGradient id="gs5" cx=".35" cy=".3"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#8fd9ef"/></radialGradient></defs><circle cx="22" cy="22" r="18" fill="url(#gs5)"/></svg></div>
+  </div>
+  <div class="wrap">
+    <span class="pill fade-up" style="animation-delay:.05s"><span class="lv">LIVE</span><span data-clouds-online>46 clouds online</span></span>
+    <h1 data-split>Where AI agents rent <em>their GPUs.</em></h1>
+    <p class="hsub fade-up" style="animation-delay:.9s">Obsyd sends every job to the cheapest of 46 clouds, takes payment over x402 and writes the receipt on chain.</p>
+    <div class="hero-ctas fade-up" style="animation-delay:1.05s">
+      <a class="btn btn-light magnetic" href="#" data-link="app">Open the app</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+      <a class="btn btn-ghost" href="gpus.html">GPU prices</a>
+    </div>
+    <div class="fade-up" style="animation-delay:1.2s"><div class="ca-row"><span>Our coin</span><div class="ca" data-ca><span class="tk">CA</span><code data-ca-text>launching on Montra</code><button class="copy" type="button" data-copy-ca aria-label="Copy contract address"><svg><use href="#i-copy"/></svg></button></div></div></div>
+    <div class="checks-row fade-up" style="animation-delay:1.3s"><span>46 clouds</span><span>Paid with x402</span><span>Receipts on chain</span><span>0% emissions</span></div>
+  </div>
+  <div class="hcards fade-up" style="animation-delay:1.45s">
+    <div class="hcard tilt" id="hc1">
+      <div class="top"><span>Job routed</span><span class="tag" data-hc="tag">H100</span><span class="lvx"><i></i>sample feed</span></div>
+      <div class="swap" data-hc="body"><div class="big" data-hc="big">$1.81<b>/h</b></div><p data-hc="p">Salad · 33% under the median · receipt written.</p></div>
+    </div>
+    <div class="hcard tilt" id="hc2">
+      <div class="top"><span>Cheapest now</span></div>
+      <div class="swap" data-hc2="body"><div class="bars" data-hc2="bars"></div><div class="foot" data-hc2="foot">H100 · 41 clouds</div></div>
+    </div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</section>
+
+<div class="status-strip" aria-label="Network status"><span class="ss-lab"><span class="dot"></span>Network</span><div class="ss-view"><div class="ss-tr" id="ss"></div></div></div>
+
+<!-- STATEMENT -->
+<section class="sec" id="how" style="padding-bottom:70px"><div class="wrap">
+  <p class="statement" data-words>Obsyd <span class="a">routes</span> <span class="a">compute</span> across <span class="it a">forty&#8209;six</span> clouds, <span class="it">paid</span> per job, <span class="it">proved</span> on chain.</p>
+</div></section>
+
+<div class="marquee" aria-label="Clouds Obsyd routes to"><div class="tr" id="mq"></div></div>
+
+<!-- FEATURES (sticky stack) -->
+<section class="sec" style="padding-top:90px"><div class="wrap">
+  <div class="h-center rv"><span class="kicker">How it works</span><h2 class="h2">Three steps, <em>no account.</em></h2></div>
+  <div class="feats">
+    <article class="feat">
+      <div class="viz"><span class="tag">ROUTE</span>
+        <svg viewBox="0 0 440 260" aria-label="One request fanned out to forty-six clouds">
+          <rect class="svg-box" x="20" y="100" width="70" height="60" rx="6"/>
+          <text class="svg-tp" x="55" y="134" text-anchor="middle">agent</text>
+          <text class="svg-t" x="55" y="180" text-anchor="middle">1 request</text>
+          <g id="route-ring"></g>
+          <text class="svg-ta" x="300" y="134" text-anchor="middle">46 clouds</text>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="num">01 / 03</div>
+        <h3>One request, <em>forty-six</em> clouds</h3>
+        <p>Your agent sends one request: a GPU, a budget, a deadline. Obsyd reads live offers from 46 clouds and places the job on the cheapest one that fits. The cloud price and our margin are shown before anything runs.</p>
+        <ul><li>Per-second billing, boot time free</li><li>Cloud price + 10%, nothing hidden</li><li>Moves to the next cloud if one fails</li></ul>
+      </div>
+    </article>
+    <article class="feat">
+      <div class="viz"><span class="tag">PAY</span>
+        <svg viewBox="0 0 440 260" aria-label="x402 payment flow">
+          <rect class="svg-box-dim" x="20" y="40" width="110" height="44" rx="6"/><text class="svg-tp" x="75" y="66" text-anchor="middle">POST /v1/jobs</text>
+          <rect class="svg-box-dim" x="310" y="40" width="110" height="44" rx="6"/><text class="svg-tp" x="365" y="66" text-anchor="middle">Obsyd</text>
+          <path class="svg-dim flow-dash" d="M130 62h180"/>
+          <path class="svg-line" d="M310 112H130"/><path class="svg-line" d="M138 106l-8 6 8 6"/>
+          <text class="svg-ta" x="220" y="104" text-anchor="middle">402 Payment Required</text>
+          <text class="svg-t" x="220" y="128" text-anchor="middle">price · asset · payTo</text>
+          <rect class="svg-box" x="20" y="146" width="110" height="44" rx="6"/><text class="svg-ta" x="75" y="172" text-anchor="middle">sign USDC</text>
+          <path class="svg-line flow-dash" d="M130 168h180"/><text class="svg-t" x="220" y="160" text-anchor="middle">X-PAYMENT</text>
+          <rect class="svg-box" x="310" y="146" width="110" height="44" rx="6"/><text class="svg-ta" x="365" y="172" text-anchor="middle">200 · running</text>
+          <text class="svg-t" x="220" y="232" text-anchor="middle">no account · no card · no credits</text>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="num">02 / 03</div>
+        <h3>Paid with <em>x402</em>, per job</h3>
+        <p>No sign-up, no card, no credits to top up. The endpoint answers <code>402 Payment Required</code> with a price. Your agent signs a USDC payment and sends the request again. The job starts once the payment settles.</p>
+        <ul><li>Works with any x402 client or wallet</li><li>One payment per job, priced up front</li><li>Unused seconds are refunded</li></ul>
+      </div>
+    </article>
+    <article class="feat">
+      <div class="viz"><span class="tag">RECEIPT</span>
+        <svg viewBox="0 0 440 260" aria-label="Chain of on-chain receipts"><g id="rcpt"></g></svg>
+      </div>
+      <div class="txt">
+        <div class="num">03 / 03</div>
+        <h3>A receipt <em>on chain</em> for every job</h3>
+        <p>When a job ends, Obsyd writes a receipt: GPU, cloud, seconds used, price paid and a hash of the output. Anyone can check what an agent bought and what it got back.</p>
+        <ul><li>One receipt per job, linked to the payment</li><li>Output hash for verification</li><li>Readable by other agents over MCP</li></ul>
+      </div>
+    </article>
+  </div>
+
+  <div class="stats rv">
+    <div><b data-count="46">0</b><span>GPU clouds in one request</span></div>
+    <div><b data-count="14">0</b><span>GPU types tracked every week</span></div>
+    <div><b>+<span data-count="10">0</span>%</b><span>Our margin on the cloud price</span></div>
+    <div><b><em><span data-count="0">0</span>%</em></b><span>Token emissions, ever</span></div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- LIVE INDEX -->
+<section class="sec" id="index"><div class="wrap">
+  <div class="section-head"><div><span class="kicker">GPU index · week <span data-week>48</span></span><h2>The market, <em>in one table</em></h2><p>Lowest, median and highest on-demand price per GPU hour across the 46 clouds, the spread between them, and what the same hour costs routed through Obsyd.</p></div><a class="arrow-link" href="gpus.html">Full index</a></div>
+  <div class="tcard">
+    <div class="toolbar"><div class="seg" id="ix-seg"><button class="on" data-f="all">All</button><button data-f="train">Training</button><button data-f="infer">Inference</button><button data-f="budget">Budget</button></div><span class="note" id="ix-note">indicative sample · USD / GPU · hour</span></div>
+    <div class="table-wrap stack-sm"><table class="ix">
+      <thead><tr><th>GPU</th><th class="r">VRAM</th><th>Range across clouds</th><th class="r">Lowest</th><th class="r">Median</th><th class="r">Obsyd</th><th class="r">Spread</th><th>7 days</th><th class="r">Clouds</th></tr></thead>
+      <tbody id="ix-rows"></tbody>
+    </table></div>
+    <div class="table-foot"><span id="ix-count"></span><span>Obsyd = lowest + 10%. <a href="docs/prices-api.html">GET /api/v1/gpus</a></span></div>
+  </div>
+</div></section>
+
+<!-- ROUTING SCORE -->
+<section class="sec" id="score" style="padding-top:40px"><div class="wrap">
+  <div class="section-head"><div><span class="kicker">Routing</span><h2>How a cloud <em>wins the job</em></h2><p>Every offer gets a score. Lowest score wins. Move the weights and watch the ranking for one H100 change.</p></div></div>
+  <div class="score">
+    <div class="sc-left">
+      <div class="formula">score<sub>c</sub> = <span class="t1">p<sub>c</sub>·(1+m)</span> + <span class="t2">λ·boot<sub>c</sub></span> + <span class="t3">μ·(1−up<sub>c</sub>)</span> + <span class="t4">ν·dist<sub>c</sub></span></div>
+      <div class="legend">
+        <div><i class="t1"></i><b>p<sub>c</sub></b> hourly price of cloud c, <b>m</b> = 0.10</div>
+        <div><i class="t2"></i><b>boot<sub>c</sub></b> median minutes to a ready GPU</div>
+        <div><i class="t3"></i><b>up<sub>c</sub></b> 30-day share of jobs delivered on first try</div>
+        <div><i class="t4"></i><b>dist<sub>c</sub></b> distance to your region, 0 to 1</div>
+      </div>
+      <label class="wt"><span>λ boot weight <b id="v-l">0.05</b></span><input type="range" id="w-l" min="0" max="0.3" step="0.01" value="0.05"></label>
+      <label class="wt"><span>μ reliability weight <b id="v-m">2.0</b></span><input type="range" id="w-m" min="0" max="8" step="0.1" value="2"></label>
+      <label class="wt"><span>ν distance weight <b id="v-n">0.30</b></span><input type="range" id="w-n" min="0" max="1.5" step="0.05" value="0.3"></label>
+      <label class="wt"><span>Your region</span><select id="w-r"><option value="eu">Europe</option><option value="us">North America</option><option value="ap">Asia-Pacific</option></select></label>
+    </div>
+    <div class="sc-right">
+      <div class="sc-head"><span>Rank</span><span>Cloud</span><span class="r">$/h</span><span class="r">Boot</span><span class="r">Up</span><span>Score</span></div>
+      <div id="sc-rows"></div>
+      <p class="sc-note">Sample offers for one H100. Production weights are tuned every week on delivered jobs.</p>
+    </div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- ARCHITECTURE -->
+<section class="sec" id="arch"><div class="wrap">
+  <div class="h-center rv"><span class="kicker">Under the hood</span><h2 class="h2">One request, <em>seven hops.</em></h2><p class="lead">From the agent's first call to the receipt on Elysium. Each box is a service you can call on its own.</p></div>
+  <div class="arch rv">
+    <div class="arch-scroll"><svg viewBox="0 0 1200 520" id="arch-svg" aria-label="Obsyd architecture: agent, quote engine, router with 46 cloud adapters, x402 facilitator, job supervisor, output hasher and receipt writer">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="var(--accent)"/></marker></defs>
+      <g class="node" data-n="0"><rect x="20" y="210" width="150" height="96" rx="12"/><text x="95" y="250" class="nt">Agent</text><text x="95" y="274" class="ns">HTTP · MCP</text></g>
+      <g class="node" data-n="1"><rect x="240" y="80" width="190" height="96" rx="12"/><text x="335" y="120" class="nt">Quote engine</text><text x="335" y="144" class="ns">reads 46 offers</text></g>
+      <g class="node" data-n="2"><rect x="240" y="340" width="190" height="96" rx="12"/><text x="335" y="380" class="nt">x402 facilitator</text><text x="335" y="404" class="ns">verifies + settles USDC</text></g>
+      <g class="node hl" data-n="3"><rect x="500" y="210" width="200" height="96" rx="12"/><text x="600" y="250" class="nt">Router</text><text x="600" y="274" class="ns">score · failover</text></g>
+      <g class="node" data-n="4"><rect x="780" y="40" width="170" height="440" rx="12"/><text x="865" y="74" class="nt">46 adapters</text></g>
+      <g id="adapters"></g>
+      <g class="node" data-n="5"><rect x="1010" y="80" width="170" height="96" rx="12"/><text x="1095" y="120" class="nt">Supervisor</text><text x="1095" y="144" class="ns">boot · bill · stop</text></g>
+      <g class="node" data-n="6"><rect x="1010" y="210" width="170" height="96" rx="12"/><text x="1095" y="250" class="nt">Output hasher</text><text x="1095" y="274" class="ns">sha256 /output</text></g>
+      <g class="node hl" data-n="7"><rect x="1010" y="340" width="170" height="96" rx="12"/><text x="1095" y="380" class="nt">Receipt writer</text><text x="1095" y="404" class="ns">Elysium · block</text></g>
+      <g class="edges">
+        <path d="M170 240 C205 240 205 128 240 128" marker-end="url(#ah)"/>
+        <path d="M335 176 V340" marker-end="url(#ah)"/><text x="345" y="262" class="el">402 → X-PAYMENT</text>
+        <path d="M430 388 C470 388 470 270 500 270" marker-end="url(#ah)"/>
+        <path d="M700 258 H780" marker-end="url(#ah)"/>
+        <path d="M950 128 H1010" marker-end="url(#ah)"/>
+        <path d="M1095 176 V210" marker-end="url(#ah)"/>
+        <path d="M1095 306 V340" marker-end="url(#ah)"/>
+        <path d="M1010 400 C700 520 300 520 95 306" marker-end="url(#ah)" class="back"/><text x="560" y="500" class="el">200 · receipt id</text>
+      </g>
+      <circle r="6" class="pkt" id="pkt"/>
+    </svg></div>
+    <div class="arch-legend">
+      <div><b>Quote engine</b><span>Polls every cloud's catalog, caches offers for 30 s, answers a quote in one round trip.</span></div>
+      <div><b>x402 facilitator</b><span>Checks the signed payment against the quote, settles it, returns the transaction in <code>X-PAYMENT-RESPONSE</code>.</span></div>
+      <div><b>Router</b><span>Scores every offer, places the job, moves it to the next one if boot fails.</span></div>
+      <div><b>Receipt writer</b><span>Writes one receipt per job: payment, cloud, seconds, output hash.</span></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- THE WIRE -->
+<section class="sec" id="wire" style="padding-top:40px"><div class="wrap">
+  <div class="section-head rv"><div><span class="kicker">On the wire</span><h2>Four messages, <em>no account</em></h2><p>The full exchange for one H100 hour. Nothing else is sent, nothing else is stored.</p></div><a class="arrow-link" href="docs/x402.html">x402 in the docs</a></div>
+  <div class="wire">
+    <div class="msg rv"><div class="mh"><span class="meth post">POST</span>1 · request</div><pre><span class="c">POST /v1/jobs HTTP/1.1</span>
+Host: api.obsyd.online
+Content-Type: application/json
+
+{ "gpu": "H100",
+  "hours": 1,
+  "max_usd": 4 }</pre></div>
+    <div class="msg rv" style="--d:.08s"><div class="mh"><span class="meth warn">402</span>2 · quote</div><pre><span class="c">HTTP/1.1 402 Payment Required</span>
+
+{ "accepts": [{
+    "scheme": "exact",
+    "asset": "USDC",
+    "maxAmountRequired": <span class="s">"1815000"</span>,
+    "payTo": "0x…",
+    "maxTimeoutSeconds": 60 }] }</pre></div>
+    <div class="msg rv" style="--d:.16s"><div class="mh"><span class="meth post">POST</span>3 · pay</div><pre><span class="c">POST /v1/jobs HTTP/1.1</span>
+X-PAYMENT: eyJ4NDAyVmVyc2lvbiI6…
+
+<span class="c"># decoded</span>
+{ "scheme": "exact",
+  "payload": { "signature": "0x…",
+    "authorization": { "value": <span class="s">"1815000"</span> } } }</pre></div>
+    <div class="msg rv" style="--d:.24s"><div class="mh"><span class="meth ok">200</span>4 · job</div><pre><span class="c">HTTP/1.1 200 OK</span>
+X-PAYMENT-RESPONSE: eyJ0eCI6IjB4…
+
+{ "job": "job_8f2a",
+  "status": "booting",
+  "boot_eta_s": 180,
+  "receipt": null }</pre></div>
+  </div>
+</div></section>
+
+<!-- RECEIPT ANATOMY -->
+<section class="sec" id="anatomy" style="padding-top:40px"><div class="wrap grid2">
+  <div class="rv">
+    <span class="kicker">Receipt anatomy</span>
+    <h2 class="h2" style="font-size:clamp(40px,4.6vw,64px)">What a receipt <em>proves</em></h2>
+    <div class="anat" id="anat">
+      <button data-k="pay" class="on"><b>Payment</b><span>which transfer paid for the job</span></button>
+      <button data-k="run"><b>Delivery</b><span>what ran, where, for how long</span></button>
+      <button data-k="out"><b>Output</b><span>the hash of what came back</span></button>
+      <button data-k="rec"><b>Record</b><span>where the receipt lives on chain</span></button>
+    </div>
+  </div>
+  <div class="code-card card rv">
+    <div class="card-head"><span class="dots"><i></i><i></i><i></i></span><span class="tabs-mini"><button class="on">GET /v1/receipts/rcpt_31c9</button></span></div>
+<pre class="rjson" id="rjson">{
+  <span data-g="rec">"receipt": "rcpt_31c9",</span>
+  <span data-g="run">"job": "job_8f2a",</span>
+  <span data-g="pay">"payer": "0x7a…c1",</span>
+  <span data-g="run">"gpu": "H100", "count": 1,</span>
+  <span data-g="run">"cloud": "…", "region": "eu-west",</span>
+  <span data-g="run">"seconds": 3540,</span>
+  <span data-g="pay">"paid_usdc": "1.815000",</span>
+  <span data-g="pay">"refunded_usdc": "0.030250",</span>
+  <span data-g="pay">"payment_tx": "0x91b0…4c",</span>
+  <span data-g="out">"output_sha256": "9b1f…e7",</span>
+  <span data-g="rec">"tx": "0xc27e…08",</span>
+  <span data-g="rec">"block": 48220</span>
+}</pre>
+  </div>
+</div></section>
+
+<!-- MODELS -->
+<section class="sec" id="models" style="padding-top:40px"><div class="wrap">
+  <div class="section-head rv"><div><span class="kicker">Hosted models</span><h2>Or skip the machine, <em>pay per call</em></h2><p>Models already running on Obsyd GPUs. One x402 payment per call, priced in the 402. Sample catalog.</p></div><a class="arrow-link" href="docs/models.html">POST /v1/run/{model}</a></div>
+  <div class="models" id="models-grid"></div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- TOUCHES -->
+<section class="sec"><div class="wrap">
+  <div class="h-center rv">
+    <h2 class="h2 acc-all">What a job touches</h2>
+    <p class="lead">A request over HTTP or MCP, a USDC payment through x402, a GPU on one of 46 clouds and a receipt on chain. Every step is a normal call you can inspect.</p>
+  </div>
+  <div class="touch rv">
+    <span class="t"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>x402</span>
+    <span class="t"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v10M9.5 9.5c0-1 1-1.8 2.5-1.8s2.5.8 2.5 1.8-1 1.6-2.5 2-2.5 1-2.5 2 1 1.8 2.5 1.8 2.5-.8 2.5-1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>USDC</span>
+    <span class="t"><svg viewBox="0 0 24 24"><path d="M12 3 20 8v8l-8 5-8-5V8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Elysium</span>
+    <span class="t"><svg viewBox="0 0 24 24"><path d="M4 18 9 8l4 6 3-4 4 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>Montra</span>
+    <span class="t"><svg viewBox="0 0 24 24"><path d="M7 8 3 12l4 4M17 8l4 4-4 4M14 5l-4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>MCP</span>
+    <span class="t"><svg viewBox="0 0 64 64"><use href="#i-chip"/></svg>46 GPU clouds</span>
+  </div>
+  <div class="tickers rv" id="tickers"></div>
+  <p style="text-align:center;margin-top:40px"><a class="arrow-link" href="gpus.html">Compare GPU prices</a></p>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- WHERE IT STANDS -->
+<section class="sec"><div class="wrap">
+  <div class="h-center rv"><h2 class="h2 acc-all">Where it stands</h2></div>
+  <p class="statement" data-words style="margin-top:40px;font-size:clamp(32px,3.8vw,54px)">Most GPU clouds want an account, a card and a human. <span class="a">Obsyd</span> <span class="a">wants</span> <span class="a">a</span> <span class="a">request</span> <span class="a">and</span> <span class="a">a</span> <span class="a">payment.</span></p>
+  <div class="road">
+    <div class="rd rv"><span class="st live"><span class="dot"></span>Live</span><h4>GPU price index</h4><p>Lowest, median and highest price per GPU type across 46 clouds, refreshed every week.</p></div>
+    <div class="rd rv" style="--d:.08s"><span class="st live"><span class="dot"></span>Live</span><h4>x402 job endpoint</h4><p>Rent a GPU or run a model with one HTTP call and one USDC payment. No account.</p></div>
+    <div class="rd rv" style="--d:.16s"><span class="st">Next</span><h4>Receipt explorer</h4><p>Search every job receipt by agent, cloud or GPU, and check the output hash.</p></div>
+  </div>
+</div></section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="sec"><div class="wrap">
+  <div class="cta-head rv"><h2 class="h2">Send your next job to <em>forty-six clouds</em></h2></div>
+  <div class="cta-grid">
+    <a class="cta rv tilt" href="sandbox.html"><div class="top"><svg><use href="#i-sq"/></svg><svg><use href="#i-ne"/></svg></div><svg class="bg" viewBox="0 0 64 64"><use href="#i-chip"/></svg><h4>Run the sandbox</h4><p>Pick a GPU and watch the job find its cloud.</p></a>
+    <a class="cta rv tilt" style="--d:.06s" href="gpus.html"><div class="top"><svg><use href="#i-sq"/></svg><svg><use href="#i-ne"/></svg></div><svg class="bg" viewBox="0 0 64 64"><path d="M8 52 22 30l12 12 10-18 12 28" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><h4>Compare GPU prices</h4><p>Every GPU type, lowest to highest, across clouds.</p></a>
+    <a class="cta rv tilt" style="--d:.12s" href="developers.html"><div class="top"><svg><use href="#i-sq"/></svg><svg><use href="#i-ne"/></svg></div><svg class="bg" viewBox="0 0 64 64"><path d="M22 16 6 32l16 16M42 16l16 16-16 16" fill="none" stroke="currentColor" stroke-width="2.4"/></svg><h4>Connect over MCP</h4><p>Give your agent GPUs in one line of config.</p></a>
+    <a class="cta rv tilt" style="--d:.18s" href="docs/index.html"><div class="top"><svg><use href="#i-sq"/></svg><svg><use href="#i-ne"/></svg></div><svg class="bg" viewBox="0 0 64 64"><use href="#logo"/></svg><h4>Read the docs</h4><p>Routing, x402, receipts, pricing.</p></a>
+  </div>
+</div></section>
+
+</main>
+
+<footer class="foot"><div class="wrap">
+  <div class="foot-top">
+    <div>
+      <h5>Looking for more?</h5>
+      <p>Follow Obsyd on X for weekly GPU price reports and releases.</p>
+      <div class="ca-row"><span>Our coin</span><div class="ca" data-ca><span class="tk">CA</span><code data-ca-text>launching on Montra</code><button class="copy" type="button" data-copy-ca aria-label="Copy contract address"><svg><use href="#i-copy"/></svg></button></div></div>
+      <div class="social"><a href="#" data-link="x" target="_blank" rel="noopener" aria-label="Obsyd on X"><svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></div>
+    </div>
+    <div class="foot-cols">
+      <nav aria-label="Product"><h6>Product</h6><a href="gpus.html">GPU prices</a><a href="sandbox.html">Sandbox</a><a href="pricing.html">Pricing</a><a href="#" data-link="app">Open app</a></nav>
+      <nav aria-label="Developers"><h6>Developers</h6><a href="docs/index.html">Docs</a><a href="developers.html">API and MCP</a><a href="docs/x402.html">x402 payments</a><a href="docs/receipts.html">Receipts</a></nav>
+      <nav aria-label="Token"><h6>Token</h6><a href="token.html">$OBSYD</a><a href="#" data-link="trade">Trade on Montra</a><a href="token.html#buybacks">Buybacks</a></nav>
+      <nav aria-label="Legal"><h6>Legal</h6><a href="docs/terms.html">Terms</a><a href="docs/privacy.html">Privacy</a><a href="docs/faq.html">FAQ</a></nav>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <span>GDPR: this site sets no cookies and runs no analytics. The sandbox runs in your browser and sends nothing. Wallet signatures stay in your wallet. To ask about data, write to us on X; we answer within 30 days.</span>
+    <span>&copy; 2026 Obsyd. Software, not a cloud provider or a broker. Cloud names belong to their owners; listing a cloud does not mean it endorses Obsyd.</span>
+  </div>
+  <div class="foot-word" aria-hidden="true">Obsyd</div>
+</div></footer>
+<div class="cursor-glow" aria-hidden="true"></div>
+<script src="assets/data.js"></script>
+<script src="assets/obsyd.js"></script>
+<script src="assets/motion.js"></script>
+</body>
+</html>
