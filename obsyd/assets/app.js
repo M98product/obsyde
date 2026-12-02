@@ -22,7 +22,7 @@
     st.cfg = r.body; const f = r.body.features;
     const chip = (ok, t) => `<span class="ap-chip ${ok ? "ok" : ""}">${ok ? "●" : "○"} ${t}</span>`;
     box.className = "ap-status ok";
-    box.innerHTML = `<span class="dot"></span><span>API online</span>${chip(f.payments, "payments")}${chip(f.models, "models")}${chip(f.gpu_prices, "GPU prices")}${chip(f.gpu_launch, "GPU launch")}${chip(f.receipts_on_chain, "receipts on chain")}${f.missing_for_payments.length ? `<span class="ap-miss">missing: ${esc(f.missing_for_payments.join(", "))}</span>` : ""}`;
+    box.innerHTML = `<span class="dot"></span><span>API online</span>${chip(f.payments, "payments")}${chip(f.models, "models")}${chip(f.gpu_prices, "GPU prices")}${chip(f.gpu_launch, "GPU launch")}${chip(f.receipts_on_chain, "receipts on chain")}`;
     loadModels(); loadGpus();
   }
 
