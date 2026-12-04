@@ -16,7 +16,7 @@ Sur chaque achat et chaque vente, il y a 1 % de frais : **0,5 % part directement
 ```
 app/            pages Next.js (accueil, /create, /coin/[address], /associations, /admin)
 components/     header + connexion wallet, cartes, graphique (lightweight-charts)
-lib/            config réseau Robinhood Chain (4663), ABI + bytecode, hooks de lecture
+lib/            config réseau Robinhood Chain (4663), ABI + bytecode, hooks de lecture 
 contracts/      ObsydLaunchpad.sol, ObsydToken.sol, compile.js, test.js
 ```
 
