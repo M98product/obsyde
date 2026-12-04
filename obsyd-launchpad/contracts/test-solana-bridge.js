@@ -1,0 +1,48 @@
+const ganache = require('ganache'); const { ethers } = require('ethers'); const b = require('./build.json'); const solc=require('solc');
+const assert = (c,m)=>{ if(!c){ console.error('FAIL', m); process.exit(1);} else console.log('ok -', m); };
+const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',description:'d',twitter:'',telegram:'',website:'',charityId:0,feeBps:100,minTokensOut:0},o);
+(async()=>{
+  const g = ganache.provider({logging:{quiet:true}, chain:{hardfork:'merge'}, wallet:{totalAccounts:6, defaultBalance:10000}});
+  const provider = new ethers.BrowserProvider(g);
+  const bal = async a => BigInt(await provider.send('eth_getBalance',[a,'latest']));
+  const [owner, platform, operator, alice, bob, eve] = await Promise.all([0,1,2,3,4,5].map(i=>provider.getSigner(i)));
+  const dep = async (a,s,...x)=>{const c=await new ethers.ContractFactory(a.abi,a.bytecode,s).deploy(...x); await c.waitForDeployment(); return c;};
+  const er = async (p,m)=>{ try { await (await p).wait(); assert(false,m);} catch { assert(true,m);} };
+  const warp = async () => { await provider.send('evm_increaseTime',[2*86400+5]); await provider.send('evm_mine',[]); };
+  // mock Relay depository: records last deposit
+  const src = 'pragma solidity ^0.8.24; contract D { address public lastDepositor; bytes32 public lastId; uint public total; function depositNative(address d, bytes32 id) external payable { lastDepositor=d; lastId=id; total+=msg.value; } function refund(address payable to, uint a) external { to.transfer(a); } }';
+  const out = JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources:{'D.sol':{content:src}},settings:{evmVersion:'paris',outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}}})));
+  const D = out.contracts['D.sol'].D; const depo = await dep({abi:D.abi, bytecode:'0x'+D.evm.bytecode.object}, owner);
+  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress);
+  const br = await dep(b.ObsydSolanaBridge, owner, await lp.getAddress(), await depo.getAddress(), operator.address);
+  const sol = '0x069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f00000000001';
+  await (await lp.proposeDestination(0, ethers.ZeroAddress, sol)).wait();
+  await (await lp.proposeBridge(await br.getAddress())).wait();
+  await warp();
+  await (await lp.applyDestination(0, {gasLimit: 300000})).wait();
+  await (await lp.applyBridge({gasLimit: 300000})).wait();
+  await (await lp.connect(alice).createCoin(P({feeBps:200}), {value: ethers.parseEther('5')})).wait();
+  const held = (await lp.getCharities())[0].held; console.log('   held', ethers.formatEther(held));
+  await er(br.connect(eve).bridgeToSolana(sol, {value: 1n}), 'only launchpad can queue');
+  await (await lp.connect(bob).releaseDonations(0, {gasLimit: 300000})).wait();
+  assert(await br.owed(sol) === held && await br.totalOwed() === held, 'released donations queued in bridge for the Solana address');
+  const id = ethers.id('relay-deposit-id');
+  await er(br.connect(eve).execute(sol, held, id, 0), 'random wallet cannot execute');
+  await er(br.connect(operator).execute(sol, held + 1n, id, 0), 'cannot send more than owed');
+  await er(br.connect(operator).execute(sol, held, id, held / 50n, {gasLimit: 300000}), 'gas refund capped at 1%');
+  await er(br.connect(operator).execute(sol, held, id, ethers.parseEther('0.0006'), {gasLimit: 300000}), 'gas refund capped at 0.0005 ETH');
+  const refund = ethers.parseEther('0.0002'); const opBefore = await bal(operator.address);
+  const rcx = await (await br.connect(operator).execute(sol, held, id, refund, {gasLimit: 300000})).wait();
+  assert(await bal(operator.address) - opBefore + rcx.gasUsed * rcx.gasPrice === refund, 'keeper gas refunded from donations');
+  assert(await depo.total() === held - refund && await depo.lastId() === id && await depo.lastDepositor() === await br.getAddress(), 'Relay depositNative called with bridge as depositor and quote id');
+  assert(await br.owed(sol) === 0n && await br.totalBridged() === held - refund && await br.totalGasRefunded() === refund, 'accounting after bridging');
+  // refund path
+  await (await depo.refund(await br.getAddress(), held - refund, {gasLimit: 300000})).wait();
+  await er(br.connect(eve).creditRefund(sol, held), 'only owner credits refunds');
+  await er(br.creditRefund(sol, held), 'cannot credit more than spare balance');
+  await (await br.creditRefund(sol, held - refund)).wait();
+  assert(await br.owed(sol) === held - refund, 'refund re-queued for the same charity');
+  await (await br.proposeDepository(eve.address)).wait();
+  await er(br.applyDepository(), 'depository change timelocked');
+  console.log('ALL GOOD');
+})().catch(e=>{console.error(e); process.exit(1);});

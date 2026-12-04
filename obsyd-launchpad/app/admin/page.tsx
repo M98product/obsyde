@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { formatEther, isAddress } from "viem";
 import { useAccount, usePublicClient, useReadContract, useReadContracts, useWalletClient, useWriteContract } from "wagmi";
 import { ConnectButton } from "@/components/Header";
-import { launchpadAbi, launchpadBytecode } from "@/lib/abi";
+import { launchpadAbi, launchpadBytecode, solanaBridgeAbi, solanaBridgeBytecode } from "@/lib/abi";
 import { DEFAULT_ROUTER, LAUNCHPAD, explorer, robinhood } from "@/lib/config";
 import { useCharities, useShares } from "@/lib/hooks";
 import type { Charity } from "@/lib/utils";
@@ -83,7 +83,7 @@ function Deploy() {
     <div className="panel pad">
       <h3 style={{ marginBottom: 6 }}>1. Deploy the contract</h3>
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.55, marginBottom: 18 }}>
-        The connected wallet becomes the launchpad owner. Two charities are added automatically (GiveDirectly and St. Jude Children's Research Hospital): their donations are held in the contract until you connect their receiving address. Cost: gas only.
+        The connected wallet becomes the launchpad owner. Eight well-known charities are added automatically (GiveDirectly, St. Jude, Save the Children, charity: water, Doctors Without Borders, The Ocean Cleanup, WWF and Best Friends Animal Society): their donations are held in the contract until you connect their receiving address. Cost: gas only.
       </p>
       <div className="field">
         <label>Wallet that receives the platform share, if any (empty = your connected wallet)</label>
@@ -291,9 +291,19 @@ function CharityAdmin({ id, c, busy, send, base }: { id: number; c: Charity; bus
   );
 }
 
+const RELAY_DEPOSITORY = "0x4cd00e387622c35bddb9b4c962c136462338bc31";
+
 function BridgeAdmin({ busy, send, base }: { busy: boolean; send: Send; base: Base }) {
   const { writeContractAsync } = useWriteContract();
+  const { address } = useAccount();
+  const { data: walletClient } = useWalletClient();
+  const client = usePublicClient();
+  const { charities } = useCharities();
   const [addr, setAddr] = useState("");
+  const [operator, setOperator] = useState("");
+  const [deploying, setDeploying] = useState(false);
+  const [deployMsg, setDeployMsg] = useState<Msg>(null);
+  const [key, setKey] = useState("");
   const q = useReadContracts({
     contracts: [
       { ...base, functionName: "bridge" },
@@ -301,30 +311,100 @@ function BridgeAdmin({ busy, send, base }: { busy: boolean; send: Send; base: Ba
       { ...base, functionName: "pendingBridgeEta" },
     ],
   });
-  const bridge = q.data?.[0]?.result as string | undefined;
+  const bridge = q.data?.[0]?.result as `0x${string}` | undefined;
   const pending = q.data?.[1]?.result as string | undefined;
   const eta = Number((q.data?.[2]?.result as bigint | undefined) ?? 0n);
+  const hasBridge = !!bridge && bridge !== ZERO;
+  const solCharities = charities.filter((c) => c.solana !== ZERO32);
+  const bq = useReadContracts({
+    contracts: (hasBridge
+      ? [
+          { address: bridge!, abi: solanaBridgeAbi, functionName: "totalOwed" },
+          { address: bridge!, abi: solanaBridgeAbi, functionName: "totalBridged" },
+          { address: bridge!, abi: solanaBridgeAbi, functionName: "operator" },
+          ...solCharities.map((c) => ({ address: bridge!, abi: solanaBridgeAbi, functionName: "owed", args: [c.solana] }) as const),
+        ]
+      : []) as never,
+    query: { enabled: hasBridge, refetchInterval: 15_000 },
+  });
+  const r = (i: number) => (bq.data as { result?: unknown }[] | undefined)?.[i]?.result as unknown;
+
+  async function deploy() {
+    setDeploying(true);
+    setDeployMsg(null);
+    try {
+      const op = operator.trim() || address!;
+      if (!isAddress(op)) throw new Error("Invalid operator address.");
+      const hash = await walletClient!.deployContract({
+        abi: solanaBridgeAbi,
+        bytecode: solanaBridgeBytecode,
+        args: [LAUNCHPAD as `0x${string}`, RELAY_DEPOSITORY, op as `0x${string}`],
+        chain: robinhood,
+        account: address!,
+      });
+      const rc = await client!.waitForTransactionReceipt({ hash });
+      if (!rc.contractAddress) throw new Error("Deployment failed.");
+      setAddr(rc.contractAddress);
+      setDeployMsg({ t: "ok", m: `Bridge deployed at ${rc.contractAddress}. Now click “Propose” below to connect it (48-hour delay).` });
+    } catch (e) {
+      setDeployMsg({ t: "err", m: errMsg(e) });
+    } finally {
+      setDeploying(false);
+    }
+  }
+
   return (
     <div className="panel pad">
-      <h3 style={{ marginBottom: 6 }}>Solana bridge</h3>
+      <h3 style={{ marginBottom: 6 }}>Solana payouts (via Relay)</h3>
       <p className="muted" style={{ fontSize: 13, lineHeight: 1.5, marginBottom: 12 }}>
-        The bridge contract that converts held ETH and sends it to a charity&apos;s Solana address. Only needed for charities
-        connected with a Solana address. Changes wait 48 hours.
+        For charities connected with a Solana address (for example one given by Donate.gg). Their donations are converted
+        to USDC and delivered on Solana through Relay. A daily automatic task does it, as soon as at least the minimum amount
+        has built up.
       </p>
-      <div className="kv"><span>Current bridge</span><span>{bridge && bridge !== ZERO ? short(bridge) : "not set"}</span></div>
+
+      {hasBridge ? (
+        <>
+          <div className="kv"><span>Bridge contract</span><span><a href={explorer(`address/${bridge}`)} target="_blank" rel="noreferrer">{short(bridge)} ↗</a></span></div>
+          <div className="kv"><span>Keeper wallet (operator)</span><span>{short(r(2) as string | undefined)}</span></div>
+          <div className="kv"><span>Waiting to be sent</span><span>{fmtEth((r(0) as bigint) ?? 0n, 6)} ETH</span></div>
+          <div className="kv"><span>Sent to Solana so far</span><span className="up">{fmtEth((r(1) as bigint) ?? 0n, 6)} ETH</span></div>
+          {solCharities.map((c, i) => (
+            <div key={c.name} className="kv"><span>· {c.name}</span><span>{fmtEth((r(3 + i) as bigint) ?? 0n, 6)} ETH queued</span></div>
+          ))}
+          <div className="notice" style={{ marginTop: 12 }}>
+            Automatic task: runs every day. To run it now, enter your CRON_SECRET:
+            <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+              <input className="input" type="password" placeholder="CRON_SECRET" value={key} onChange={(e) => setKey(e.target.value)} />
+              <a className={`btn sm${key ? "" : " disabled"}`} href={key ? `/api/cron/bridge?key=${encodeURIComponent(key)}` : undefined} target="_blank" rel="noreferrer">Run now</a>
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className="field">
+            <label>Keeper wallet (operator) that sends the payouts. Leave empty to use your connected wallet.</label>
+            <input className="input" placeholder={address} value={operator} onChange={(e) => setOperator(e.target.value)} />
+          </div>
+          {deployMsg && <div className={`notice ${deployMsg.t}`} style={{ marginBottom: 10 }}>{deployMsg.m}</div>}
+          <button className="btn primary" disabled={deploying || !walletClient} onClick={deploy}>
+            {deploying ? "Deploying…" : "1. Deploy the Solana bridge"}
+          </button>
+        </>
+      )}
+
       {eta > 0 && (
-        <div className="notice" style={{ margin: "8px 0" }}>
-          Proposed: {short(pending)} · {Date.now() / 1000 >= eta ? "ready to apply" : `after ${new Date(eta * 1000).toLocaleString("en-GB")}`}
+        <div className="notice" style={{ margin: "12px 0 0" }}>
+          Proposed bridge: {short(pending)} · {Date.now() / 1000 >= eta ? "ready to apply" : `can be applied after ${new Date(eta * 1000).toLocaleString("en-GB")}`}
           <div style={{ marginTop: 8 }}>
             <button className="btn sm primary" disabled={busy || Date.now() / 1000 < eta}
-              onClick={() => send(() => writeContractAsync({ ...base, functionName: "applyBridge" } as never), "Bridge set.").then(() => { q.refetch(); })}>Apply</button>
+              onClick={() => send(() => writeContractAsync({ ...base, functionName: "applyBridge" } as never), "Bridge connected.").then(() => { q.refetch(); })}>Apply</button>
           </div>
         </div>
       )}
-      <div style={{ display: "flex", gap: 8, marginTop: 8 }}>
+      <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
         <input className="input" placeholder="Bridge contract (0x…)" value={addr} onChange={(e) => setAddr(e.target.value)} />
         <button className="btn sm" disabled={busy || !isAddress(addr.trim())}
-          onClick={() => send(() => writeContractAsync({ ...base, functionName: "proposeBridge", args: [addr.trim() as `0x${string}`] } as never), "Bridge proposed.").then(() => { setAddr(""); q.refetch(); })}>Propose</button>
+          onClick={() => send(() => writeContractAsync({ ...base, functionName: "proposeBridge", args: [addr.trim() as `0x${string}`] } as never), "Bridge proposed. Apply it in 48 hours.").then(() => { setAddr(""); q.refetch(); })}>{hasBridge ? "Propose a new bridge" : "2. Propose"}</button>
       </div>
     </div>
   );

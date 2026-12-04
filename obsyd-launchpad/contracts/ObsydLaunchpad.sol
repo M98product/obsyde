@@ -200,10 +200,16 @@ contract ObsydLaunchpad {
         owner = msg.sender;
         platformWallet = platformWallet_ == address(0) ? msg.sender : platformWallet_;
         if (router_ != address(0)) _setRouter(router_);
-        // deux associations de départ : leurs dons sont gardés dans le contrat
+        // associations de départ : leurs dons sont gardés dans le contrat
         // jusqu'à ce que leur adresse de réception soit connectée (avec un délai de 48 h)
         _addCharity("GiveDirectly", "https://www.givedirectly.org");
         _addCharity("St. Jude Children's Research Hospital", "https://www.stjude.org");
+        _addCharity("Save the Children", "https://www.savethechildren.org");
+        _addCharity("charity: water", "https://www.charitywater.org");
+        _addCharity("Doctors Without Borders", "https://www.doctorswithoutborders.org");
+        _addCharity("The Ocean Cleanup", "https://theoceancleanup.com");
+        _addCharity("World Wildlife Fund", "https://www.worldwildlife.org");
+        _addCharity("Best Friends Animal Society", "https://bestfriends.org");
     }
 
     receive() external payable {}
