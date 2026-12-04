@@ -23,7 +23,7 @@ export function Socials({ twitter, telegram, website }: { twitter?: string; tele
     <div className="socials">
       {twitter && <a className="soc" href={link(twitter, "twitter")} target="_blank" rel="noreferrer" onClick={stop} title="X / Twitter">𝕏</a>}
       {telegram && <a className="soc" href={link(telegram, "telegram")} target="_blank" rel="noreferrer" onClick={stop} title="Telegram">✈</a>}
-      {website && <a className="soc" href={link(website, "website")} target="_blank" rel="noreferrer" onClick={stop} title="Site web">◎</a>}
+      {website && <a className="soc" href={link(website, "website")} target="_blank" rel="noreferrer" onClick={stop} title="Website">◎</a>}
     </div>
   );
 }
@@ -42,15 +42,15 @@ export default function CoinCard({ coin, charity, ethUsd }: { coin: CoinFull; ch
               <b style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{coin.name || short(coin.address)}</b>
               <span>${coin.symbol || "…"}</span>
             </h3>
-            <div className="desc">{coin.meta.description || "Pas de description."}</div>
+            <div className="desc">{coin.meta.description || "No description."}</div>
           </div>
         </div>
         <div className="chips" style={{ marginTop: 12 }}>
-          <span className={`chip${charity ? "" : " gray"}`}>♥ {charity?.name || "Association"}</span>
-          <span className="chip gray">{pct(coin.feeBps)} frais</span>
-          {hot && <span className="chip hot">🔥 Bientôt Uniswap</span>}
+          <span className={`chip${charity ? "" : " gray"}`}>♥ {charity?.name || "Charity"}</span>
+          <span className="chip gray">{pct(coin.feeBps)} fee</span>
+          {hot && <span className="chip hot">🔥 About to graduate</span>}
           {coin.migrated && <span className="chip">Uniswap ✓</span>}
-          {coin.complete && !coin.migrated && <span className="chip hot">Prêt pour Uniswap</span>}
+          {coin.complete && !coin.migrated && <span className="chip hot">Ready for Uniswap</span>}
         </div>
         <div style={{ marginTop: 12 }}>
           <div className="kv">
@@ -58,7 +58,7 @@ export default function CoinCard({ coin, charity, ethUsd }: { coin: CoinFull; ch
             <span>{ethUsd ? fmtUsd(mcap * ethUsd) : `${fmtEth(mcap, 2)} ETH`}</span>
           </div>
           <div className="kv">
-            <span>Donné</span>
+            <span>Donated</span>
             <span className="lime">{ethUsd ? fmtUsd(eth2usd(coin.donated, ethUsd)) : `${fmtEth(coin.donated, 5)} ETH`}</span>
           </div>
           <div className="row" style={{ marginTop: 6 }}>

@@ -13,9 +13,9 @@ export default function Header() {
   const path = usePathname();
   const links = [
     { href: "/", label: "Coins" },
-    { href: "/create", label: "Créer" },
-    { href: "/leaderboard", label: "Classement" },
-    { href: "/associations", label: "Associations" },
+    { href: "/create", label: "Create" },
+    { href: "/leaderboard", label: "Leaderboard" },
+    { href: "/associations", label: "Charities" },
   ];
   return (
     <>
@@ -87,7 +87,7 @@ export function ConnectButton({ full }: { full?: boolean }) {
     try {
       const hash = await writeContractAsync({ address: LAUNCHPAD as `0x${string}`, abi: launchpadAbi, functionName: "claimRewards", chainId: robinhood.id });
       await client!.waitForTransactionReceipt({ hash });
-      setToast({ t: "ok", m: `${fmtEth(rewards.claimable, 6)} ETH de creator rewards envoyés dans ton wallet.` });
+      setToast({ t: "ok", m: `${fmtEth(rewards.claimable, 6)} ETH of creator rewards sent to your wallet.` });
       rewards.refetch();
       bal.refetch();
     } catch (e) {
@@ -97,7 +97,7 @@ export function ConnectButton({ full }: { full?: boolean }) {
     }
   }
 
-  if (!mounted) return <button className="btn">Connecter</button>;
+  if (!mounted) return <button className="btn">Connect</button>;
 
   if (!isConnected) {
     const c = connectors[0];
@@ -107,13 +107,13 @@ export function ConnectButton({ full }: { full?: boolean }) {
         disabled={isPending}
         onClick={() => {
           if (!c || !(window as unknown as { ethereum?: unknown }).ethereum) {
-            alert("Installe un wallet (MetaMask, Rabby ou Robinhood Wallet) pour continuer.");
+            alert("Install a wallet (MetaMask, Rabby or Robinhood Wallet) to continue.");
             return;
           }
           connect({ connector: c, chainId: robinhood.id });
         }}
       >
-        {isPending ? "Connexion…" : "Connecter le wallet"}
+        {isPending ? "Connecting…" : "Connect wallet"}
       </button>
     );
   }
@@ -121,7 +121,7 @@ export function ConnectButton({ full }: { full?: boolean }) {
   if (chainId !== robinhood.id) {
     return (
       <button className="btn primary" onClick={() => switchChain({ chainId: robinhood.id })}>
-        Passer sur Robinhood Chain
+        Switch to Robinhood Chain
       </button>
     );
   }
@@ -138,7 +138,7 @@ export function ConnectButton({ full }: { full?: boolean }) {
   return (
     <div className="hdr-right">
       {LAUNCHPAD && (
-        <span className="pill rewards" title="Creator rewards : ta part des frais sur les coins que tu as créés">
+        <span className="pill rewards" title="Creator rewards: your share of the fees on the coins you created">
           <span className="k">Rewards</span>
           <span className="mono lime">{fmtEth(rewards.claimable, 5)} ETH</span>
           <button disabled={claiming || rewards.claimable === 0n} onClick={claim}>
@@ -147,7 +147,7 @@ export function ConnectButton({ full }: { full?: boolean }) {
         </span>
       )}
       <span className="pill bal">
-        <span className="k">Solde</span>
+        <span className="k">Balance</span>
         <span className="mono">{bal.data ? fmtEth(bal.data.value, 4) : "…"} ETH</span>
         {ethUsd > 0 && bal.data && <span className="dim mono">{fmtUsd(eth2usd(bal.data.value, ethUsd))}</span>}
       </span>
@@ -159,10 +159,10 @@ export function ConnectButton({ full }: { full?: boolean }) {
         </button>
         {open && (
           <div className="menu">
-            <Link href={`/profile/${address}`} onClick={() => setOpen(false)}>Mon profil</Link>
-            <Link href="/create" onClick={() => setOpen(false)}>Créer un coin</Link>
-            <button onClick={() => { navigator.clipboard.writeText(address!); setOpen(false); }}>Copier l&apos;adresse</button>
-            <button onClick={() => { disconnect(); setOpen(false); }}>Se déconnecter</button>
+            <Link href={`/profile/${address}`} onClick={() => setOpen(false)}>My profile</Link>
+            <Link href="/create" onClick={() => setOpen(false)}>Create a coin</Link>
+            <button onClick={() => { navigator.clipboard.writeText(address!); setOpen(false); }}>Copy address</button>
+            <button onClick={() => { disconnect(); setOpen(false); }}>Disconnect</button>
           </div>
         )}
       </div>

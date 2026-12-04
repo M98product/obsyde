@@ -4,7 +4,7 @@ import { LAUNCHPAD } from "@/lib/config";
 import { useCoinNames, useTrades } from "@/lib/hooks";
 import { fmtEth, short } from "@/lib/utils";
 
-/** Bandeau défilant des derniers trades et dons. */
+/** Scrolling banner of the latest trades. */
 export default function Ticker() {
   const names = useCoinNames();
   const { trades } = useTrades(undefined, 0, 400_000n);
@@ -14,7 +14,7 @@ export default function Ticker() {
     <div className="ticker">
       {items.length === 0 ? (
         <span className="dim mono" style={{ fontSize: 12, paddingLeft: 22 }}>
-          ♥ Chaque trade sur Obsyd finance une association — en direct sur Robinhood Chain
+          ♥ Every trade on Obsyd funds a charity — live on Robinhood Chain
         </span>
       ) : (
         <div className="ticker-track">
@@ -24,9 +24,9 @@ export default function Ticker() {
               <Link key={t.key + i} href={`/coin/${t.token}`} className="ticker-item">
                 <span className="lime">♥</span>
                 <span>{short(t.trader)}</span>
-                <span className={t.isBuy ? "lime" : "red"}>{t.isBuy ? "a acheté" : "a vendu"}</span>
+                <span className={t.isBuy ? "lime" : "red"}>{t.isBuy ? "bought" : "sold"}</span>
                 <b>{fmtEth(t.ethAmount, 3)} ETH</b>
-                <span>de</span>
+                <span>of</span>
                 <b>${n?.symbol || short(t.token)}</b>
               </Link>
             );

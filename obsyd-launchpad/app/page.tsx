@@ -58,25 +58,25 @@ export default function Home() {
     <div className="wrap">
       <section className="hero">
         <div className="fade-in">
-          <span className="badge"><span className="dot" />Live sur Robinhood Chain</span>
+          <span className="badge"><span className="dot" />Live on Robinhood Chain</span>
           <h1 style={{ marginTop: 22 }}>
-            Lance un coin.
+            Launch a coin.
             <br />
-            Chaque trade <em>donne.</em>
+            Every trade <em>gives.</em>
           </h1>
           <p>
-            Tu choisis tes frais et ton association. Sur chaque achat ou vente, {donationPct} % des frais partent directement
-            dans le wallet de l&apos;association, on-chain. Le reste, c&apos;est tes creator rewards.
+            You pick your fees and your charity. On every buy or sell, {donationPct}% of the fees go straight to the
+            charity&apos;s wallet, on-chain. The rest is your creator rewards.
           </p>
           <div className="cta">
-            <Link href="/create" className="btn primary big">Créer un coin →</Link>
-            <Link href="/associations" className="btn big">Voir les dons</Link>
+            <Link href="/create" className="btn primary big">Create a coin →</Link>
+            <Link href="/associations" className="btn big">See donations</Link>
           </div>
         </div>
         <div className="hero-3d">
           <Hero3D />
           <div className="panel float-card" style={{ top: "8%", left: "2%" }}>
-            <div className="label">Total donné</div>
+            <div className="label">Total donated</div>
             <div className="v lime">{usd(totals.donated)}</div>
           </div>
           <div className="panel float-card" style={{ bottom: "12%", right: "0%", animationDelay: "-2s" }}>
@@ -84,18 +84,18 @@ export default function Home() {
             <div className="v">{usd(totals.creatorRewards)}</div>
           </div>
           <div className="panel float-card" style={{ bottom: "4%", left: "10%", animationDelay: "-4s" }}>
-            <div className="label">Frais → association</div>
-            <div className="v">{donationPct} %</div>
+            <div className="label">Fees → charity</div>
+            <div className="v">{donationPct}%</div>
           </div>
         </div>
       </section>
 
       <div className="stats">
         {[
-          ["Total donné", usd(totals.donated), `${fmtEth(totals.donated, 5)} ETH`, true],
+          ["Total donated", usd(totals.donated), `${fmtEth(totals.donated, 5)} ETH`, true],
           ["Volume", usd(totals.volume), `${fmtEth(totals.volume, 3)} ETH`, false],
-          ["Coins lancés", totals.count.toString(), `${coins.filter((c) => c.migrated).length} sur Uniswap`, false],
-          ["Associations", String(charities.filter((c) => c.active).length), "vérifiées", false],
+          ["Coins launched", totals.count.toString(), `${coins.filter((c) => c.migrated).length} on Uniswap`, false],
+          ["Charities", String(charities.filter((c) => c.active).length), "verified", false],
         ].map(([k, v, s, l]) => (
           <Tilt key={k as string} className="panel stat" max={6}>
             <div className="label">{k}</div>
@@ -107,7 +107,7 @@ export default function Home() {
 
       {!LAUNCHPAD ? (
         <div className="panel empty" style={{ marginTop: 40 }}>
-          Le contrat n&apos;est pas encore déployé. Rends-toi sur <Link href="/admin" className="lime">/admin</Link> pour le déployer.
+          The contract isn&apos;t deployed yet. Go to <Link href="/admin" className="lime">/admin</Link> to deploy it.
         </div>
       ) : (
         <>
@@ -116,35 +116,35 @@ export default function Home() {
               <Avatar src={king.meta.image} name={king.name} size="lg" />
               <div style={{ minWidth: 0 }}>
                 <span className="crown">👑 KING OF THE HILL</span>
-                <h3 style={{ fontSize: 24, letterSpacing: "-.03em", marginTop: 8 }}>
+                <h3 style={{ fontSize: 24, letterSpacing: "-.01em", marginTop: 8 }}>
                   {king.name} <span className="mono muted" style={{ fontSize: 15 }}>${king.symbol}</span>
                 </h3>
                 <div className="chips" style={{ marginTop: 8 }}>
                   <span className="chip">♥ {charities[king.charityId]?.name}</span>
-                  <span className="chip gray">{pct(king.feeBps)} frais</span>
+                  <span className="chip gray">{pct(king.feeBps)} fee</span>
                   <span className="chip gray">MC {ethUsd ? fmtUsd(mcapEth(king) * ethUsd) : `${fmtEth(mcapEth(king), 2)} ETH`}</span>
                 </div>
                 <div className="row" style={{ marginTop: 12, maxWidth: 520 }}>
                   <div className="bar" style={{ flex: 1, height: 8 }}><div style={{ width: `${progress(king)}%` }} /></div>
-                  <span className="mono lime" style={{ fontSize: 13 }}>{progress(king).toFixed(1)} %</span>
+                  <span className="mono lime" style={{ fontSize: 13 }}>{progress(king).toFixed(1)}%</span>
                 </div>
               </div>
-              <span className="btn primary">Trader →</span>
+              <span className="btn primary">Trade →</span>
             </Link>
           )}
 
           <div className="section-h">
             <h2>Coins</h2>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", flex: 1, justifyContent: "flex-end" }}>
-              <input className="search" placeholder="Nom, symbole, association, adresse…" value={q} onChange={(e) => setQ(e.target.value)} />
+              <input className="search" placeholder="Name, ticker, charity, address…" value={q} onChange={(e) => setQ(e.target.value)} />
               <div className="tabs">
                 {(
                   [
-                    ["new", "Nouveaux"],
-                    ["trending", "Tendance"],
-                    ["soon", "Bientôt Uniswap"],
-                    ["migrated", "Sur Uniswap"],
-                    ["donated", "Plus de dons"],
+                    ["new", "New"],
+                    ["trending", "Trending"],
+                    ["soon", "About to graduate"],
+                    ["migrated", "On Uniswap"],
+                    ["donated", "Top donations"],
                     ["mcap", "Market cap"],
                   ] as [Tab, string][]
                 ).map(([k, l]) => (
@@ -157,13 +157,13 @@ export default function Home() {
           <div className="home-grid">
             <div>
               {isLoading ? (
-                <div className="panel empty">Chargement…</div>
+                <div className="panel empty">Loading…</div>
               ) : list.length === 0 ? (
                 <div className="panel empty">
                   {coins.length === 0 ? (
-                    <>Aucun coin pour l&apos;instant. <Link href="/create" className="lime">Lance le premier →</Link></>
+                    <>No coins yet. <Link href="/create" className="lime">Launch the first one →</Link></>
                   ) : (
-                    "Aucun résultat."
+                    "No results."
                   )}
                 </div>
               ) : (
@@ -178,10 +178,10 @@ export default function Home() {
             <div className="panel" style={{ position: "sticky", top: 120 }}>
               <div className="row pad" style={{ paddingBottom: 12 }}>
                 <h3 style={{ fontSize: 16 }}>Live</h3>
-                <span className="badge" style={{ padding: "3px 10px 3px 7px", fontSize: 12 }}><span className="dot" />temps réel</span>
+                <span className="badge" style={{ padding: "3px 10px 3px 7px", fontSize: 12 }}><span className="dot" />real-time</span>
               </div>
               <div className="feed">
-                {trades.length === 0 && <div className="empty" style={{ padding: 30 }}>Aucun trade récent.</div>}
+                {trades.length === 0 && <div className="empty" style={{ padding: 30 }}>No recent trades.</div>}
                 {trades.slice(0, 40).map((t) => {
                   const n = names[t.token.toLowerCase()];
                   const c = coins.find((x) => x.address.toLowerCase() === t.token.toLowerCase());
@@ -190,7 +190,7 @@ export default function Home() {
                       <Avatar src={c?.meta.image} name={n?.name} size="sm" />
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <div>
-                          <span className={t.isBuy ? "lime" : "red"}>{t.isBuy ? "Achat" : "Vente"}</span>{" "}
+                          <span className={t.isBuy ? "lime" : "red"}>{t.isBuy ? "Buy" : "Sell"}</span>{" "}
                           <b>${n?.symbol || "…"}</b>
                         </div>
                         <div className="dim mono" style={{ fontSize: 11 }}>{short(t.trader)} · {ago(t.timestamp)}</div>

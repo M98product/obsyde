@@ -3,7 +3,7 @@ import { useEffect, useRef } from "react";
 import { createChart, type IChartApi, type ISeriesApi, type UTCTimestamp } from "lightweight-charts";
 import type { TradeLog } from "@/lib/hooks";
 
-const TF = 60; // bougies d'une minute
+const TF = 60; // 1-minute candles
 
 export default function PriceChart({ trades, ethUsd, startPrice }: { trades: TradeLog[]; ethUsd: number; startPrice: number }) {
   const el = useRef<HTMLDivElement>(null);
@@ -14,7 +14,7 @@ export default function PriceChart({ trades, ethUsd, startPrice }: { trades: Tra
     if (!el.current) return;
     const c = createChart(el.current, {
       autoSize: true,
-      layout: { background: { color: "transparent" }, textColor: "#8b8b85", fontFamily: "JetBrains Mono, monospace", fontSize: 11 },
+      layout: { background: { color: "transparent" }, textColor: "#8b8b85", fontFamily: "Inter, sans-serif", fontSize: 11 },
       grid: { vertLines: { color: "#141414" }, horzLines: { color: "#141414" } },
       rightPriceScale: { borderColor: "#1d1d1d" },
       timeScale: { borderColor: "#1d1d1d", timeVisible: true, secondsVisible: false },

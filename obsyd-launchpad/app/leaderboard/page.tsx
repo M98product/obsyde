@@ -43,30 +43,30 @@ export default function LeaderboardPage() {
 
   return (
     <div className="wrap" style={{ paddingTop: 44 }}>
-      <div className="label">Classement</div>
-      <h1 className="h-title" style={{ margin: "12px 0 24px" }}>Ceux qui font le plus de bien</h1>
+      <div className="label">Leaderboard</div>
+      <h1 className="h-title" style={{ margin: "12px 0 24px" }}>Doing the most good</h1>
       <div className="tabs" style={{ display: "inline-flex", marginBottom: 16 }}>
-        {([["creators", "Créateurs"], ["coins", "Coins"], ["traders", "Traders"], ["charities", "Associations"]] as [Tab, string][]).map(([k, l]) => (
+        {([["creators", "Creators"], ["coins", "Coins"], ["traders", "Traders"], ["charities", "Charities"]] as [Tab, string][]).map(([k, l]) => (
           <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{l}</button>
         ))}
       </div>
 
       <div className="panel">
-        {tab === "creators" && (creators.length === 0 ? <div className="empty">Rien pour l&apos;instant.</div> : creators.slice(0, 50).map(([addr, e], i) => (
-          <Row key={addr} i={i} href={`/profile/${addr}`} left={<><WalletDot address={addr} size={34} /><div><b className="mono">{short(addr)}</b><div className="dim" style={{ fontSize: 12 }}>{e.count} coin{e.count > 1 ? "s" : ""} · {fmtEth(e.earned, 5)} ETH de rewards</div></div></>}
-            right={<><div className="lime mono">{val(e.donated)}</div><div className="dim" style={{ fontSize: 12 }}>donnés</div></>} />
+        {tab === "creators" && (creators.length === 0 ? <div className="empty">Nothing yet.</div> : creators.slice(0, 50).map(([addr, e], i) => (
+          <Row key={addr} i={i} href={`/profile/${addr}`} left={<><WalletDot address={addr} size={34} /><div><b className="mono">{short(addr)}</b><div className="dim" style={{ fontSize: 12 }}>{e.count} coin{e.count > 1 ? "s" : ""} · {fmtEth(e.earned, 5)} ETH in rewards</div></div></>}
+            right={<><div className="lime mono">{val(e.donated)}</div><div className="dim" style={{ fontSize: 12 }}>donated</div></>} />
         )))}
-        {tab === "coins" && (topCoins.length === 0 ? <div className="empty">Rien pour l&apos;instant.</div> : topCoins.slice(0, 50).map((c, i) => (
+        {tab === "coins" && (topCoins.length === 0 ? <div className="empty">Nothing yet.</div> : topCoins.slice(0, 50).map((c, i) => (
           <Row key={c.address} i={i} href={`/coin/${c.address}`} left={<><Avatar src={c.meta.image} name={c.name} size="sm" /><div><b>{c.name}</b> <span className="mono muted" style={{ fontSize: 12 }}>${c.symbol}</span><div className="dim" style={{ fontSize: 12 }}>♥ {charities[c.charityId]?.name} · vol. {fmtEth(c.volume, 3)} ETH</div></div></>}
-            right={<><div className="lime mono">{val(c.donated)}</div><div className="dim" style={{ fontSize: 12 }}>donnés</div></>} />
+            right={<><div className="lime mono">{val(c.donated)}</div><div className="dim" style={{ fontSize: 12 }}>donated</div></>} />
         )))}
-        {tab === "traders" && (traders.length === 0 ? <div className="empty">Rien pour l&apos;instant.</div> : traders.slice(0, 50).map(([addr, e], i) => (
+        {tab === "traders" && (traders.length === 0 ? <div className="empty">Nothing yet.</div> : traders.slice(0, 50).map(([addr, e], i) => (
           <Row key={addr} i={i} href={`/profile/${addr}`} left={<><WalletDot address={addr} size={34} /><div><b className="mono">{short(addr)}</b><div className="dim" style={{ fontSize: 12 }}>{e.n} trades</div></div></>}
             right={<><div className="mono">{val(e.vol)}</div><div className="dim" style={{ fontSize: 12 }}>volume</div></>} />
         )))}
-        {tab === "charities" && (topCharities.length === 0 ? <div className="empty">Rien pour l&apos;instant.</div> : topCharities.map((c, i) => (
-          <Row key={c.id} i={i} href="/associations" left={<><div className="avatar sm">♥</div><div><b>{c.name}</b><div className="dim" style={{ fontSize: 12 }}>{coins.filter((x) => x.charityId === c.id).length} coins la soutiennent</div></div></>}
-            right={<><div className="lime mono">{val(c.donated)}</div><div className="dim" style={{ fontSize: 12 }}>reçus</div></>} />
+        {tab === "charities" && (topCharities.length === 0 ? <div className="empty">Nothing yet.</div> : topCharities.map((c, i) => (
+          <Row key={c.id} i={i} href="/associations" left={<><div className="avatar sm">♥</div><div><b>{c.name}</b><div className="dim" style={{ fontSize: 12 }}>{coins.filter((x) => x.charityId === c.id).length} coins supporting it</div></div></>}
+            right={<><div className="lime mono">{val(c.donated)}</div><div className="dim" style={{ fontSize: 12 }}>received</div></>} />
         )))}
       </div>
     </div>

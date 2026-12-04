@@ -50,13 +50,13 @@ export const progress = (c: Pick<Coin, "realTokens" | "complete">) =>
 
 export const short = (a?: string) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
-export const pct = (bps: number) => `${(bps / 100).toLocaleString("fr-FR", { maximumFractionDigits: 2 })} %`;
+export const pct = (bps: number) => `${(bps / 100).toLocaleString("en-US", { maximumFractionDigits: 2 })}%`;
 
 export function fmtEth(v: bigint | number, digits = 4) {
   const n = typeof v === "bigint" ? Number(formatEther(v)) : v;
   if (n === 0) return "0";
   if (Math.abs(n) < 0.0001) return n.toExponential(2);
-  return n.toLocaleString("fr-FR", { maximumFractionDigits: digits });
+  return n.toLocaleString("en-US", { maximumFractionDigits: digits });
 }
 
 export function fmtUsd(n: number) {
@@ -73,7 +73,7 @@ export function fmtTokens(v: bigint) {
   const n = Number(formatEther(v));
   if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(2)}M`;
   if (n >= 1_000) return `${(n / 1_000).toFixed(1)}k`;
-  return n.toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+  return n.toLocaleString("en-US", { maximumFractionDigits: 2 });
 }
 
 export function ago(ts: bigint | number) {
@@ -81,7 +81,7 @@ export function ago(ts: bigint | number) {
   if (s < 60) return `${s}s`;
   if (s < 3600) return `${Math.floor(s / 60)}m`;
   if (s < 86400) return `${Math.floor(s / 3600)}h`;
-  return `${Math.floor(s / 86400)}j`;
+  return `${Math.floor(s / 86400)}d`;
 }
 
 export function link(u: string, kind: "twitter" | "telegram" | "website") {
@@ -101,10 +101,10 @@ export function addrHue(a: string) {
 
 export function errMsg(e: unknown): string {
   const m = (e as { shortMessage?: string; message?: string })?.shortMessage || (e as Error)?.message || String(e);
-  if (/User rejected|denied/i.test(m)) return "Transaction annulée.";
-  if (/insufficient funds/i.test(m)) return "Pas assez d'ETH pour cette transaction.";
-  if (/Slippage/i.test(m)) return "Le prix a bougé, réessaie.";
-  if (/BadCharity/i.test(m)) return "Association invalide ou désactivée.";
-  if (/BadParams/i.test(m)) return "Paramètres invalides (vérifie le nom, le symbole et l'image).";
+  if (/User rejected|denied/i.test(m)) return "Transaction cancelled.";
+  if (/insufficient funds/i.test(m)) return "Not enough ETH for this transaction.";
+  if (/Slippage/i.test(m)) return "The price moved, try again.";
+  if (/BadCharity/i.test(m)) return "Invalid or disabled charity.";
+  if (/BadParams/i.test(m)) return "Invalid parameters (check the name, ticker and image).";
   return m.split("\n")[0].slice(0, 180);
 }
