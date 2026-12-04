@@ -305,3 +305,4 @@ input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius
 @keyframes fdflow { from { stroke-dashoffset: 266; } to { stroke-dashoffset: 0; } }
 .flow-wrap { margin-top: 3rem; }
 .flow-wrap .flow-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.btn.disabled { opacity: 0.35; pointer-events: none; }

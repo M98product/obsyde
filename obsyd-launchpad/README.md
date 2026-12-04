@@ -67,3 +67,33 @@ Les tests vérifient les points suivants :
 - Fais auditer les contrats. Ils ont été testés en local, mais ils n'ont pas été audités.
 - Ajoute seulement des associations qui ont donné leur accord et qui ont fourni elles-mêmes leur adresse de réception.
 - Exploiter une plateforme d'échange de tokens peut tomber sous la réglementation (MiCA en Europe). Renseigne-toi auprès d'un juriste.
+
+## Paiements automatiques vers Solana (associations sur Donate.gg)
+
+Pour une association qui reçoit sur Solana, les dons sont convertis en USDC et livrés sur son adresse Solana via
+[Relay](https://relay.link), le bridge le plus utilisé sur Robinhood Chain.
+
+1. **Créer un wallet keeper** dédié (un nouveau wallet, pas ton wallet principal) et y mettre un tout petit peu d'ETH
+   sur Robinhood Chain (0,001 ETH suffit) pour le tout premier envoi. Ensuite, le gas de chaque envoi lui est
+   remboursé automatiquement sur les dons transférés : jamais plus de 1 % de l'envoi ni plus de 0,0005 ETH. En pratique,
+   c'est une fraction de centime, et le keeper ne se vide jamais.
+2. Dans `/admin` → « Solana payouts », entre l'adresse du keeper et clique sur **Deploy the Solana bridge**, puis sur
+   **Propose**. Au bout de 48 h, clique sur **Apply**.
+3. Pour chaque association Solana, colle son adresse Solana dans « Charities » → **Propose**, puis **Apply** au bout de 48 h.
+4. Dans Vercel → Settings → Environment Variables, ajoute :
+   - `OPERATOR_PRIVATE_KEY` : la clé privée du wallet keeper ;
+   - `CRON_SECRET` : une longue chaîne aléatoire ;
+   - (optionnel) `MIN_BRIDGE_ETH`, par défaut 0,01.
+   Ensuite, redéploie.
+5. C'est automatique : chaque jour, la tâche `/api/cron/bridge` (fichier `vercel.json`) envoie les dons gardés et
+   transfère vers Solana ce qui dépasse le minimum. Tu peux aussi la lancer à la main depuis `/admin` → **Run now**.
+
+**Sécurité :**
+- le contrat bridge n'accepte de l'argent que du launchpad, et chaque montant est rattaché à l'adresse Solana d'une association ;
+- seul le keeper peut lancer un envoi, et seulement dans la limite de ce qui est dû à cette adresse ;
+- le remboursement de gas du keeper est plafonné par le contrat (1 % de l'envoi et 0,0005 ETH au maximum) ;
+- avant chaque envoi, la tâche vérifie le devis de Relay : le destinataire, le token, le contrat de dépôt, le montant,
+  et que les frais restent sous 5 % ;
+- chaque envoi est public (event `Bridged`, avec l'identifiant consultable sur relay.link) ;
+- si Relay ne peut pas livrer, l'ETH revient dans le contrat bridge, et le propriétaire peut le remettre en file pour la
+  même association (`creditRefund`).
