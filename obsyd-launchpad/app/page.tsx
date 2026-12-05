@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
 import { Avatar } from "@/components/CoinCard";
+import CharityCard, { CharityLogo } from "@/components/CharityCard";
+import { charityMeta } from "@/lib/charities";
 import Edges from "@/components/Edges";
 import FlowDiagram from "@/components/FlowDiagram";
 import { LAUNCHPAD } from "@/lib/config";
@@ -76,18 +78,36 @@ export default function Home() {
 
       <section className="how" aria-label="How it works">
         <div>
+          <span className="ico" style={{ background: "linear-gradient(135deg, var(--mint), var(--sky))" }}>1</span>
           <h2>Pick a cause</h2>
           <p>Choose a verified charity when you launch. It can&apos;t be changed later, so holders know where the money goes.</p>
         </div>
         <div>
+          <span className="ico" style={{ background: "linear-gradient(135deg, var(--sky), var(--violet))" }}>2</span>
           <h2>Trades pay it directly</h2>
           <p>You set a fee between 0.5% and 2%. On every trade, {donationPct}% of it goes to the charity, recorded on-chain.</p>
         </div>
         <div>
+          <span className="ico" style={{ background: "linear-gradient(135deg, var(--violet), var(--rose))" }}>3</span>
           <h2>You earn the rest</h2>
           <p>Your share builds up as creator rewards. Claim it any time from the top bar. At ~4.25 ETH the coin moves to Uniswap.</p>
         </div>
       </section>
+
+      {charities.length > 0 && (
+        <div className="wrap flow-wrap">
+          <div className="flow-head">
+            <div>
+              <h2 className="board-title" style={{ margin: 0 }}>Causes you can back</h2>
+              <p className="lede" style={{ marginTop: "0.3rem" }}>Verified nonprofits. Pick one when you launch a coin, and every trade sends it SOL.</p>
+            </div>
+            <Link href="/create" className="btn primary sm">Launch for a cause</Link>
+          </div>
+          <div className="c-grid">
+            {charities.map((c, i) => (c.active ? <CharityCard key={i} c={c} id={i} coins={coins.filter((x) => x.charityId === i).length} ethUsd={ethUsd} /> : null))}
+          </div>
+        </div>
+      )}
 
       <div className="wrap flow-wrap">
         <div className="flow-head">
@@ -165,7 +185,14 @@ export default function Home() {
                               </div>
                             </div>
                           </td>
-                          <td className="hide-sm muted">{charities[c.charityId]?.name}</td>
+                          <td className="hide-sm muted">
+                            {charities[c.charityId] && (
+                              <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
+                                <CharityLogo name={charities[c.charityId].name} id={c.charityId} size={24} />
+                                {charityMeta(charities[c.charityId].name, c.charityId).short}
+                              </span>
+                            )}
+                          </td>
                           <td className="r">{usdN(mcapEth(c))}</td>
                           <td className="r up">{usd(c.donated)}</td>
                           <td className="r hide-sm muted">{pct(c.feeBps)}</td>

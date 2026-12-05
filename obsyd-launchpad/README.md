@@ -70,7 +70,7 @@ Les tests vérifient les points suivants :
 
 ## Paiements automatiques vers Solana (associations sur Donate.gg)
 
-Pour une association qui reçoit sur Solana, les dons sont convertis en USDC et livrés sur son adresse Solana via
+Pour une association qui reçoit sur Solana, les dons sont convertis en SOL (ou en USDC avec `SOLANA_PAYOUT_TOKEN`) et livrés sur son adresse Solana via
 [Relay](https://relay.link), le bridge le plus utilisé sur Robinhood Chain.
 
 1. **Créer un wallet keeper** dédié (un nouveau wallet, pas ton wallet principal) et y mettre un tout petit peu d'ETH

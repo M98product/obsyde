@@ -7,6 +7,8 @@ import { formatEther, isAddress, parseEther } from "viem";
 import { useAccount, useBalance, usePublicClient, useReadContract, useReadContracts, useWriteContract } from "wagmi";
 import { Avatar, Socials } from "@/components/CoinCard";
 import { ConnectButton, WalletDot } from "@/components/Header";
+import { CharityLogo } from "@/components/CharityCard";
+import { charityMeta } from "@/lib/charities";
 import { launchpadAbi, tokenAbi } from "@/lib/abi";
 import { LAUNCHPAD, explorer, robinhood } from "@/lib/config";
 import { holdersFrom, useCharities, useEthUsd, useTrades } from "@/lib/hooks";
@@ -241,7 +243,13 @@ export default function CoinPage() {
 
           <div className="panel pad">
             <span className="label">Charity</span>
-            <h3 style={{ marginTop: 8, fontSize: 19 }}>{charity?.name || "—"}</h3>
+            <div style={{ display: "flex", gap: 12, alignItems: "center", marginTop: 10 }}>
+              {charity && <CharityLogo name={charity.name} id={coin.charityId} size={44} />}
+              <div>
+                <h3 style={{ fontSize: 17 }}>{charity?.name || "—"}</h3>
+                {charity && <div className="dim" style={{ fontSize: "0.8rem" }}>{charityMeta(charity.name, coin.charityId).category}{charityMeta(charity.name, coin.charityId).ein ? ` · EIN ${charityMeta(charity.name, coin.charityId).ein}` : ""}</div>}
+              </div>
+            </div>
             {charity?.website && <a className="muted" style={{ fontSize: 13 }} href={charity.website} target="_blank" rel="noreferrer">{charity.website.replace(/^https?:\/\//, "")} ↗</a>}
             <div style={{ marginTop: 10 }}>
               <div className="kv"><span>Donated by this coin</span><span className="lime">{fmtEth(coin.donated, 6)} ETH</span></div>
@@ -251,7 +259,7 @@ export default function CoinPage() {
                   <span>Payout</span>
                   <span>
                     {charityStatus(charity) === "live" ? <a href={explorer(`address/${charity.wallet}`)} target="_blank" rel="noreferrer">Live to {short(charity.wallet)} ↗</a>
-                      : charityStatus(charity) === "solana" ? "Batched to Solana"
+                      : charityStatus(charity) === "solana" ? "Sent in SOL, daily"
                       : "Held on-chain until connected"}
                   </span>
                 </div>

@@ -1,8 +1,8 @@
 /** Schéma du parcours de l'argent sur Obsyd (accueil). */
 export default function FlowDiagram({ charityPct, creatorPct, platformPct }: { charityPct: string; creatorPct: string; platformPct?: string }) {
-  const Node = ({ x, y, w, h, title, sub, accent }: { x: number; y: number; w: number; h: number; title: string; sub: string; accent?: boolean }) => (
+  const Node = ({ x, y, w, h, title, sub, tone }: { x: number; y: number; w: number; h: number; title: string; sub: string; tone?: "accent" | "violet" | "sky" }) => (
     <g>
-      <rect x={x} y={y} width={w} height={h} rx="12" className={`fd-box${accent ? " accent" : ""}`} />
+      <rect x={x} y={y} width={w} height={h} rx="12" className={`fd-box${tone ? " " + tone : ""}`} />
       <line x1={x + w * 0.15} x2={x + w * 0.85} y1={y} y2={y} className="fd-shine" />
       <text x={x + 18} y={y + 31} className="fd-title">{title}</text>
       <text x={x + 18} y={y + 54} className="fd-sub">{sub}</text>
@@ -34,10 +34,10 @@ export default function FlowDiagram({ charityPct, creatorPct, platformPct }: { c
         <Node x={30} y={170} w={200} h={80} title="1. You trade" sub="Buy or sell any coin" />
         <Node x={300} y={170} w={200} h={80} title="2. The trade" sub="Priced by the bonding curve" />
         <Node x={580} y={55} w={198} h={80} title="3. Trading fee" sub="0.5% to 2%, set by creator" />
-        <Node x={580} y={285} w={198} h={80} title="3. Bonding curve" sub="Fills up to ~4.25 ETH" />
-        <Node x={840} y={5} w={200} h={80} title={`Charity · ${charityPct}`} sub="Paid live or bridged" accent />
-        <Node x={840} y={105} w={200} h={80} title={`Creator · ${creatorPct}`} sub="Rewards, claim any time" />
-        <Node x={840} y={285} w={200} h={80} title="4. Uniswap V2" sub="Liquidity added, LP burned" />
+        <Node x={580} y={285} w={198} h={80} title="3. Bonding curve" sub="Fills up to ~4.25 ETH" tone="sky" />
+        <Node x={840} y={5} w={200} h={80} title={`Charity · ${charityPct}`} sub="Paid live or bridged" tone="accent" />
+        <Node x={840} y={105} w={200} h={80} title={`Creator · ${creatorPct}`} sub="Rewards, claim any time" tone="violet" />
+        <Node x={840} y={285} w={200} h={80} title="4. Uniswap V2" sub="Liquidity added, LP burned" tone="sky" />
 
         <text x="840" y="215" className="fd-note">{platformPct ? `Platform · ${platformPct}` : "Platform takes 0%"}</text>
         <text x="580" y="400" className="fd-note">Percentages are shares of the fee. The charity share is fixed for each coin at launch.</text>

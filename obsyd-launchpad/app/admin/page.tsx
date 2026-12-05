@@ -83,7 +83,7 @@ function Deploy() {
     <div className="panel pad">
       <h3 style={{ marginBottom: 6 }}>1. Deploy the contract</h3>
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.55, marginBottom: 18 }}>
-        The connected wallet becomes the launchpad owner. Eight well-known charities are added automatically (GiveDirectly, St. Jude, Save the Children, charity: water, Doctors Without Borders, The Ocean Cleanup, WWF and Best Friends Animal Society): their donations are held in the contract until you connect their receiving address. Cost: gas only.
+        The connected wallet becomes the launchpad owner. Three Donate.gg charities are added automatically, already connected to their Solana addresses (Lung Cancer Foundation of America, La Senda Verde Animal Refuge, SAVE THE FROGS!). Their donations are held in the contract until you connect the Solana bridge below. Cost: gas only.
       </p>
       <div className="field">
         <label>Wallet that receives the platform share, if any (empty = your connected wallet)</label>

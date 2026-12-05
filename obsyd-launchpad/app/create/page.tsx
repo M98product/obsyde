@@ -5,6 +5,8 @@ import { useRef, useState } from "react";
 import { decodeEventLog, parseEther } from "viem";
 import { useAccount, usePublicClient, useWriteContract } from "wagmi";
 import { ConnectButton } from "@/components/Header";
+import { CharityLogo } from "@/components/CharityCard";
+import { charityMeta } from "@/lib/charities";
 import { Avatar, Socials } from "@/components/CoinCard";
 import { launchpadAbi } from "@/lib/abi";
 import { LAUNCHPAD, robinhood } from "@/lib/config";
@@ -215,11 +217,11 @@ export default function CreatePage() {
               <div className="grid2">
                 {active.map((c) => (
                   <div key={c.id} className={`charity-opt${charityId === c.id ? " on" : ""}`} onClick={() => setCharityId(c.id)}>
-                    <div className="dot" />
+                    <CharityLogo name={c.name} id={c.id} size={38} />
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 600 }}>{c.name}</div>
                       <div className="dim" style={{ fontSize: "0.8rem" }}>
-                        {charityStatus(c) === "pending" ? "Donations held on-chain until it connects" : charityStatus(c) === "solana" ? "Paid on Solana" : "Paid live"}
+                        {charityMeta(c.name, c.id).category} · {charityStatus(c) === "pending" ? "held until it connects" : charityStatus(c) === "solana" ? "paid in SOL" : "paid live"}
                       </div>
                     </div>
                   </div>

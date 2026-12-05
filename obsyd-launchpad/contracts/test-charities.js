@@ -10,13 +10,15 @@ const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',
   const lp = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress);
   const er = async (p,m)=>{ try { await (await p).wait(); assert(false,m);} catch { assert(true,m);} };
   const chs = await lp.getCharities();
-  assert(chs.length===8 && chs[0].name==='GiveDirectly' && chs[1].name.startsWith('St. Jude') && chs[7].name==='Best Friends Animal Society', 'eight seeded charities');
+  assert(chs.length===3 && chs[0].name==='Lung Cancer Foundation of America' && chs[2].name==='SAVE THE FROGS!', 'three seeded charities');
+  assert(chs[0].solana==='0xd2ad8fae6ac4708cee3401a0220ad4b9319703603ace2f4786cc53693ab69e35' && chs[1].solana==='0x04cb0bdb0361ed473901b9be5dab04765d984bb899a99ba3e408684ced2b8688' && chs[2].solana==='0x9a189507b895fbf43268e8b090272cd0395050eb56513827fd9874a0ca484426', 'Solana addresses seeded');
   await (await lp.connect(alice).createCoin(P({charityId:0}), {value: ethers.parseEther('1')})).wait();
   let c0 = (await lp.getCharities())[0];
-  assert(c0.held === ethers.parseEther('0.005') && c0.donated === c0.held, 'donation held in contract while no wallet');
-  await er(lp.connect(bob).releaseDonations(0), 'cannot release without destination');
+  assert(c0.held === ethers.parseEther('0.005') && c0.donated === c0.held, 'donation held in contract until the bridge is connected');
+  await er(lp.connect(bob).releaseDonations(0), 'cannot release before the bridge is set');
   await er(lp.connect(alice).proposeDestination(0, charity.address, ethers.ZeroHash), 'only owner proposes destination');
   await er(lp.proposeDestination(0, charity.address, ethers.id('x')), 'exactly one destination');
+  // the owner switches charity 0 to a Robinhood Chain wallet (48h timelock)
   await (await lp.proposeDestination(0, charity.address, ethers.ZeroHash)).wait();
   await er(lp.connect(bob).applyDestination(0), 'timelock enforced');
   await provider.send('evm_increaseTime',[2*86400+5]); await provider.send('evm_mine',[]);
@@ -47,6 +49,6 @@ const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',
   await (await lp.applyDestination(1)).wait(); await (await lp.applyBridge()).wait();
   await (await lp.connect(alice).releaseDonations(1)).wait();
   assert(await mock.last() === sol && await mock.got() === ethers.parseEther('0.01'), 'held donations bridged to Solana recipient');
-  await (await lp.addCharity('New','https://n.org')).wait(); assert((await lp.charitiesCount())===9n, 'owner can add charity');
+  await (await lp.addCharity('New','https://n.org')).wait(); assert((await lp.charitiesCount())===4n, 'owner can add charity');
   console.log('ALL GOOD');
 })().catch(e=>{console.error(e); process.exit(1);});
