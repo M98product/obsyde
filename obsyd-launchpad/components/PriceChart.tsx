@@ -15,18 +15,18 @@ export default function PriceChart({ trades, ethUsd, startPrice }: { trades: Tra
     if (!el.current) return;
     const c = createChart(el.current, {
       autoSize: true,
-      layout: { background: { color: "transparent" }, textColor: "#8b8b93", fontFamily: "Inter, sans-serif", fontSize: 11 },
-      grid: { vertLines: { color: "#111113" }, horzLines: { color: "#111113" } },
-      rightPriceScale: { borderColor: "rgba(255,255,255,.12)" },
-      timeScale: { borderColor: "rgba(255,255,255,.12)", timeVisible: true, secondsVisible: false },
+      layout: { background: { color: "transparent" }, textColor: "#4a6585", fontFamily: "Inter, sans-serif", fontSize: 11 },
+      grid: { vertLines: { color: "#eef3f8" }, horzLines: { color: "#eef3f8" } },
+      rightPriceScale: { borderColor: "#dbe7f2" },
+      timeScale: { borderColor: "#dbe7f2", timeVisible: true, secondsVisible: false },
       crosshair: { mode: 0 },
     });
     const s = c.addCandlestickSeries({
-      upColor: "#8ff0c4",
-      downColor: "#ff8a8a",
+      upColor: "#12a37a",
+      downColor: "#e5484d",
       borderVisible: false,
-      wickUpColor: "#8ff0c4",
-      wickDownColor: "#ff8a8a",
+      wickUpColor: "#12a37a",
+      wickDownColor: "#e5484d",
       priceFormat: { type: "custom", minMove: 1e-12, formatter: (p: number) => fmtPrice(p) },
     });
     chart.current = c;

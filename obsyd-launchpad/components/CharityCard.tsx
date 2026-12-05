@@ -7,6 +7,10 @@ import { formatEther } from "viem";
 
 export function CharityLogo({ name, id = 0, size = 56 }: { name: string; id?: number; size?: number }) {
   const m = charityMeta(name, id);
+  if (m.logo) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img className="c-logo" src={m.logo} alt={name} style={{ width: size, height: size }} />;
+  }
   return (
     <span className="c-logo" style={{ width: size, height: size, fontSize: size * 0.34, background: `linear-gradient(135deg, ${m.from}, ${m.to})` }}>
       {m.initials}
