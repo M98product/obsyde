@@ -200,16 +200,23 @@ contract ObsydLaunchpad {
         owner = msg.sender;
         platformWallet = platformWallet_ == address(0) ? msg.sender : platformWallet_;
         if (router_ != address(0)) _setRouter(router_);
-        // associations de départ : leurs dons sont gardés dans le contrat
-        // jusqu'à ce que leur adresse de réception soit connectée (avec un délai de 48 h)
-        _addCharity("GiveDirectly", "https://www.givedirectly.org");
-        _addCharity("St. Jude Children's Research Hospital", "https://www.stjude.org");
-        _addCharity("Save the Children", "https://www.savethechildren.org");
-        _addCharity("charity: water", "https://www.charitywater.org");
-        _addCharity("Doctors Without Borders", "https://www.doctorswithoutborders.org");
-        _addCharity("The Ocean Cleanup", "https://theoceancleanup.com");
-        _addCharity("World Wildlife Fund", "https://www.worldwildlife.org");
-        _addCharity("Best Friends Animal Society", "https://bestfriends.org");
+        // associations de départ (listées sur Donate.gg), payées en SOL sur Solana via le bridge.
+        // Leurs dons sont gardés dans le contrat jusqu'à ce que le bridge soit branché.
+        _addCharitySolana(
+            "Lung Cancer Foundation of America",
+            "https://lcfamerica.org",
+            0xd2ad8fae6ac4708cee3401a0220ad4b9319703603ace2f4786cc53693ab69e35 // FBQ7foiFCNn9VHRyyWofka7XTZCKm5sZPKQesWUZxWG4
+        );
+        _addCharitySolana(
+            "La Senda Verde Animal Refuge",
+            "https://sendaverde.org",
+            0x04cb0bdb0361ed473901b9be5dab04765d984bb899a99ba3e408684ced2b8688 // KiCwugMHdm4rJMc1RUiN1w3uGgr1W1Z6RYnQT18YGvb
+        );
+        _addCharitySolana(
+            "SAVE THE FROGS!",
+            "https://savethefrogs.com",
+            0x9a189507b895fbf43268e8b090272cd0395050eb56513827fd9874a0ca484426 // BNXXWaFTi5iZbL1j5ykkBpCwJDUw6rUo8uGnYej1kJv9
+        );
     }
 
     receive() external payable {}
@@ -222,8 +229,13 @@ contract ObsydLaunchpad {
     }
 
     function _addCharity(string memory name, string memory website) internal {
-        _charities.push(Charity(name, website, address(0), bytes32(0), true, 0, 0, 0));
+        _addCharitySolana(name, website, bytes32(0));
+    }
+
+    function _addCharitySolana(string memory name, string memory website, bytes32 solana) internal {
+        _charities.push(Charity(name, website, address(0), solana, true, 0, 0, 0));
         emit CharityAdded(_charities.length - 1, name, address(0));
+        if (solana != bytes32(0)) emit DestinationSet(_charities.length - 1, address(0), solana);
     }
 
     function updateCharity(uint256 id, string calldata name, string calldata website, bool active) external onlyOwner {

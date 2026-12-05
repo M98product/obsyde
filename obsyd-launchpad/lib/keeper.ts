@@ -7,6 +7,7 @@ import { bytes32ToSolana, type Charity } from "./utils";
 export const RELAY_API = "https://api.relay.link";
 export const SOLANA_CHAIN_ID = 792703809; // identifiant de Solana chez Relay
 export const SOLANA_USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+export const SOLANA_SOL = "11111111111111111111111111111111"; // SOL natif chez Relay
 const ZERO = "0x0000000000000000000000000000000000000000";
 const ZERO32 = "0x0000000000000000000000000000000000000000000000000000000000000000";
 const DEPOSIT_NATIVE = "0x49290c1c"; // depositNative(address,bytes32)
@@ -26,7 +27,7 @@ type RelayQuote = {
 
 /** Demande un devis Relay (ETH sur Robinhood Chain → token sur Solana) et vérifie chaque champ important. */
 export async function quoteAndVerify(opts: { bridge: `0x${string}`; depository: `0x${string}`; recipient: string; amount: bigint; token?: string }) {
-  const token = opts.token || SOLANA_USDC;
+  const token = opts.token || SOLANA_SOL;
   const res = await fetch(`${RELAY_API}/quote`, {
     method: "POST",
     headers: { "content-type": "application/json" },
@@ -77,7 +78,7 @@ export async function runKeeper(): Promise<KeeperResult> {
   if (!launchpad) throw new Error("NEXT_PUBLIC_LAUNCHPAD_ADDRESS is not set");
   if (!pk) throw new Error("OPERATOR_PRIVATE_KEY is not set");
   const min = parseEther(process.env.MIN_BRIDGE_ETH || "0.01");
-  const token = process.env.SOLANA_PAYOUT_TOKEN || SOLANA_USDC;
+  const token = process.env.SOLANA_PAYOUT_TOKEN || SOLANA_SOL;
 
   const transport = http(process.env.NEXT_PUBLIC_RPC_URL || robinhood.rpcUrls.default.http[0]);
   const pub = createPublicClient({ chain: robinhood, transport });
