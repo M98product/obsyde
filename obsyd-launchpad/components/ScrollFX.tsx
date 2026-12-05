@@ -10,7 +10,9 @@ const REVEAL = [
   ".flow-wrap > .panel",
   ".section-h",
   "#board .tabs",
-  "#board table.rows",
+  "#board .board-title",
+  "table.rows tbody tr",
+  "table.trades tbody tr",
   ".trader-head",
   ".coin-layout > div > *",
   ".coin-layout > aside > *",
@@ -19,7 +21,19 @@ const REVEAL = [
   ".stat-grid > *",
   ".rewards-box",
   ".grid > *",
+  ".hero-facts",
+  ".hero-corner",
 ].join(",");
+
+/** Type d'animation selon l'élément. */
+function variant(el: HTMLElement): string {
+  if (el.matches(".section-h, .flow-head, .trader-head, #board .board-title")) return "blur";
+  if (el.matches(".c-card, .stat-grid > *, .grid > *")) return "zoom";
+  if (el.matches("tr")) return "row";
+  if (el.matches(".hero-corner, .create-grid > aside > *, .coin-layout > aside > *")) return "right";
+  if (el.matches(".flow-wrap > .panel")) return "draw";
+  return "up";
+}
 
 export default function ScrollFX() {
   const path = usePathname();
@@ -41,10 +55,12 @@ export default function ScrollFX() {
     const tag = () => {
       document.querySelectorAll<HTMLElement>(REVEAL).forEach((el) => {
         if (el.dataset.reveal) return;
-        el.dataset.reveal = "1";
+        const v = variant(el);
+        el.dataset.reveal = v;
         // petit décalage entre éléments voisins
         const i = el.parentElement ? Array.prototype.indexOf.call(el.parentElement.children, el) : 0;
-        el.style.setProperty("--d", `${Math.min(i, 6) * 70}ms`);
+        el.style.setProperty("--d", v === "row" ? `${Math.min(i, 10) * 45}ms` : `${Math.min(i, 6) * 90}ms`);
+        if (v === "zoom") el.style.setProperty("--rot", `${i % 2 ? 1.2 : -1.2}deg`);
         const r = el.getBoundingClientRect();
         if (r.top < window.innerHeight * 0.9) el.classList.add("in");
         else io.observe(el);
@@ -81,5 +97,28 @@ export default function ScrollFX() {
     };
   }, [path]);
 
-  return null;
+  // barre de progression du scroll
+  useEffect(() => {
+    const bar = document.querySelector<HTMLElement>(".scroll-progress");
+    if (!bar) return;
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update);
+    };
+    update();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      cancelAnimationFrame(raf);
+    };
+  }, [path]);
+
+  return <div className="scroll-progress" aria-hidden />;
 }

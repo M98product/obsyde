@@ -143,8 +143,24 @@ p { max-width: 70ch; }
 .cloud.c2, .cloud.c4 { translate: calc(var(--s) * 90px) 0; }
 
 /* apparition au scroll */
-[data-reveal] { opacity: 0; transform: translateY(26px) scale(0.985); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
-[data-reveal].in { opacity: 1; transform: none; }
+[data-reveal] { opacity: 0; transform: translateY(26px) scale(0.985); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms), filter 0.8s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms); }
+[data-reveal="blur"] { transform: translateY(18px); filter: blur(10px); }
+[data-reveal="zoom"] { transform: translateY(40px) scale(0.92) rotate(var(--rot, 0deg)); }
+[data-reveal="right"] { transform: translateX(34px); }
+[data-reveal="row"] { transform: translateX(-18px); transition-duration: 0.5s, 0.6s, 0s; }
+[data-reveal="draw"] { transform: translateY(30px) scale(0.97); }
+[data-reveal].in { opacity: 1; transform: none; filter: none; }
+/* étapes : la pastille numérotée rebondit */
+.how > div .ico { transform: scale(0.3) rotate(-25deg); transition: transform 0.7s cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--d, 0ms) + 250ms); }
+.how > div.in .ico, .how > div:not([data-reveal]) .ico { transform: none; }
+/* logos des charities : petit pop */
+.c-card[data-reveal] .c-logo { transition: transform 0.7s cubic-bezier(0.34, 1.7, 0.5, 1) calc(var(--d, 0ms) + 300ms), opacity .5s calc(var(--d, 0ms) + 300ms); }
+.c-card[data-reveal]:not(.in) .c-logo { transform: scale(0.4); opacity: 0; }
+/* schéma : se dessine de gauche à droite */
+[data-reveal="draw"] .flow svg { clip-path: inset(0 100% 0 0); transition: clip-path 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.35s; }
+[data-reveal="draw"].in .flow svg { clip-path: inset(0 0 0 0); }
+/* barre de progression */
+.scroll-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 200; background: var(--joy); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
 .c-card[data-reveal].in:hover { transform: translateY(-4px); transition-delay: 0ms; }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
 .hero-title { font-size: clamp(3rem, 7.5vw, 6rem); line-height: 0.98; letter-spacing: -0.035em; font-weight: 500; color: #fff; text-shadow: 0 2px 30px rgba(11, 42, 74, 0.25); }
