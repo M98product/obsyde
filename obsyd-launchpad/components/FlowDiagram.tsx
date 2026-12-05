@@ -35,7 +35,7 @@ export default function FlowDiagram({ charityPct, creatorPct, platformPct }: { c
         <Node x={300} y={170} w={200} h={80} title="2. The trade" sub="Priced by the bonding curve" />
         <Node x={580} y={55} w={198} h={80} title="3. Trading fee" sub="0.5% to 2%, set by creator" />
         <Node x={580} y={285} w={198} h={80} title="3. Bonding curve" sub="Fills up to ~4.25 ETH" tone="sky" />
-        <Node x={840} y={5} w={200} h={80} title={`Charity · ${charityPct}`} sub="Paid live or bridged" tone="accent" />
+        <Node x={840} y={5} w={200} h={80} title={`Charity · ${charityPct}`} sub="Collected, sent in SOL" tone="accent" />
         <Node x={840} y={105} w={200} h={80} title={`Creator · ${creatorPct}`} sub="Rewards, claim any time" tone="violet" />
         <Node x={840} y={285} w={200} h={80} title="4. Uniswap V2" sub="Liquidity added, LP burned" tone="sky" />
 

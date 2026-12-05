@@ -68,9 +68,16 @@ export function bytes32ToSolana(hex: string): string {
   return out;
 }
 
-export type CharityStatus = "live" | "solana" | "pending";
-export const charityStatus = (c: Charity): CharityStatus =>
-  c.wallet !== ZERO ? "live" : c.solana !== ZERO32 ? "solana" : "pending";
+export type CharityStatus = "collected" | "live" | "solana" | "pending";
+/** collected = les dons vont au wallet de dons d'Obsyd, qui les reverse à l'association. */
+export const charityStatus = (c: Charity, donationWallet?: string): CharityStatus =>
+  c.wallet !== ZERO && donationWallet && c.wallet.toLowerCase() === donationWallet.toLowerCase()
+    ? "collected"
+    : c.wallet !== ZERO
+      ? "live"
+      : c.solana !== ZERO32
+        ? "solana"
+        : "pending";
 
 export const ZERO = "0x0000000000000000000000000000000000000000";
 

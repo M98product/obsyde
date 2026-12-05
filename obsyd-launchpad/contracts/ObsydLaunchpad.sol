@@ -113,6 +113,9 @@ contract ObsydLaunchpad {
     // ---------------------------------------------------------------- stockage
     address public owner;
     address public platformWallet;
+    /// @notice Wallet qui collecte les dons des associations (le propriétaire les reverse ensuite).
+    /// address(0) = chaque association est connectée à sa propre adresse.
+    address public donationWallet;
     uint256 public initialVirtualEth = 1.5 ether;
     uint256 public charityShare = 5_000; // 50 % des frais → association
     uint256 public platformShare = 0; // 0 % des frais → plateforme
@@ -196,9 +199,10 @@ contract ObsydLaunchpad {
         _lock = 1;
     }
 
-    constructor(address platformWallet_, address router_) {
+    constructor(address platformWallet_, address router_, address donationWallet_) {
         owner = msg.sender;
         platformWallet = platformWallet_ == address(0) ? msg.sender : platformWallet_;
+        donationWallet = donationWallet_;
         if (router_ != address(0)) _setRouter(router_);
         // associations de départ (listées sur Donate.gg), payées en SOL sur Solana via le bridge.
         // Leurs dons sont gardés dans le contrat jusqu'à ce que le bridge soit branché.
@@ -222,20 +226,20 @@ contract ObsydLaunchpad {
     receive() external payable {}
 
     // ================================================================ admin
-    /// @notice Ajoute une association. Son adresse se connecte ensuite via proposeDestination (délai de 48 h).
-    function addCharity(string calldata name, string calldata website) external onlyOwner {
+    /// @notice Ajoute une association, avec son adresse Solana finale (optionnelle).
+    /// Ses dons vont au wallet de dons s'il est défini ; sinon son adresse se connecte via proposeDestination.
+    function addCharity(string calldata name, string calldata website, bytes32 solana) external onlyOwner {
         if (bytes(name).length == 0) revert BadParams();
-        _addCharity(name, website);
+        _addCharitySolana(name, website, solana);
     }
 
-    function _addCharity(string memory name, string memory website) internal {
-        _addCharitySolana(name, website, bytes32(0));
-    }
-
+    /// @dev `solana` = adresse finale de l'association. Si un wallet de dons est défini, les dons y sont
+    /// envoyés en direct et le propriétaire les reverse à cette adresse Solana.
     function _addCharitySolana(string memory name, string memory website, bytes32 solana) internal {
-        _charities.push(Charity(name, website, address(0), solana, true, 0, 0, 0));
-        emit CharityAdded(_charities.length - 1, name, address(0));
-        if (solana != bytes32(0)) emit DestinationSet(_charities.length - 1, address(0), solana);
+        address w = donationWallet;
+        _charities.push(Charity(name, website, w, solana, true, 0, 0, 0));
+        emit CharityAdded(_charities.length - 1, name, w);
+        if (w != address(0) || solana != bytes32(0)) emit DestinationSet(_charities.length - 1, w, solana);
     }
 
     function updateCharity(uint256 id, string calldata name, string calldata website, bool active) external onlyOwner {

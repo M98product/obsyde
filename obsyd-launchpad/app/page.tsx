@@ -62,7 +62,7 @@ export default function Home() {
         </h1>
         <p className="hero-sub">
           Launch a coin on Robinhood Chain and pick a charity. On every buy or sell, {donationPct}% of the fees go to that
-          charity, recorded on-chain. The rest is yours as creator rewards.
+          charity, collected on-chain and forwarded in SOL. The rest is yours as creator rewards.
         </p>
         <div className="hero-cta">
           <Link href="/create" className="btn primary">Launch a coin</Link>
@@ -99,7 +99,7 @@ export default function Home() {
           <div className="flow-head">
             <div>
               <h2 className="board-title" style={{ margin: 0 }}>Causes you can back</h2>
-              <p className="lede" style={{ marginTop: "0.3rem" }}>Verified nonprofits. Pick one when you launch a coin, and every trade sends it SOL.</p>
+              <p className="lede" style={{ marginTop: "0.3rem" }}>Registered nonprofits listed on Donate.gg. Pick one when you launch a coin: its share of every trade is forwarded to it in SOL.</p>
             </div>
             <Link href="/create" className="btn primary sm">Launch for a cause</Link>
           </div>

@@ -13,7 +13,7 @@ const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',
   const src = 'pragma solidity ^0.8.24; contract D { address public lastDepositor; bytes32 public lastId; uint public total; function depositNative(address d, bytes32 id) external payable { lastDepositor=d; lastId=id; total+=msg.value; } function refund(address payable to, uint a) external { to.transfer(a); } }';
   const out = JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources:{'D.sol':{content:src}},settings:{evmVersion:'paris',outputSelection:{'*':{'*':['abi','evm.bytecode.object']}}}})));
   const D = out.contracts['D.sol'].D; const depo = await dep({abi:D.abi, bytecode:'0x'+D.evm.bytecode.object}, owner);
-  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress);
+  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress, ethers.ZeroAddress);
   const br = await dep(b.ObsydSolanaBridge, owner, await lp.getAddress(), await depo.getAddress(), operator.address);
   const sol = '0x069b8857feab8184fb687f634618c035dac439dc1aeb3b5598a0f00000000001';
   await (await lp.proposeDestination(0, ethers.ZeroAddress, sol)).wait();
