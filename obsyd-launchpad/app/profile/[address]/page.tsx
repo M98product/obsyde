@@ -75,7 +75,10 @@ export default function ProfilePage() {
 
       <div className="panel pad rewards-box">
         <div>
-          <h2 style={{ fontSize: "1.05rem", marginBottom: 4 }}>Creator rewards</h2>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 6 }}>
+            <span className="rw-pfp lg"><WalletDot size={40} /></span>
+            <h2 style={{ fontSize: "1.05rem" }}>Creator rewards</h2>
+          </div>
           <p className="muted" style={{ fontSize: "0.9rem" }}>
             Your share of the trading fees on the coins {me ? "you" : "this wallet"} created. It builds up with every trade and stays in the contract until it&apos;s claimed.
           </p>
