@@ -10,7 +10,7 @@ import { charityMeta } from "@/lib/charities";
 import { Avatar, Socials } from "@/components/CoinCard";
 import { launchpadAbi } from "@/lib/abi";
 import { LAUNCHPAD, robinhood } from "@/lib/config";
-import { useCharities, useShares } from "@/lib/hooks";
+import { useCharities, useDonationWallet, useShares } from "@/lib/hooks";
 import { charityStatus, errMsg, fmtEth, pct } from "@/lib/utils";
 
 const fmtE = (n: number) => fmtEth(n, 5);
@@ -39,6 +39,7 @@ export default function CreatePage() {
   const { writeContractAsync } = useWriteContract();
   const { charities } = useCharities();
   const shares = useShares();
+  const dw = useDonationWallet();
   const active = charities.map((c, i) => ({ ...c, id: i })).filter((c) => c.active);
 
   const [name, setName] = useState("");
@@ -210,7 +211,7 @@ export default function CreatePage() {
             </div>
           </Step>
 
-          <Step n={3} title="Choose a charity" hint="Its wallet receives a share of every trade, automatically. This choice is permanent.">
+          <Step n={3} title="Choose a charity" hint="It receives a share of every trade, forwarded in SOL to its Donate.gg address. This choice is permanent.">
             {active.length === 0 ? (
               <div className="notice">No charities available yet.</div>
             ) : (
@@ -221,7 +222,7 @@ export default function CreatePage() {
                     <div style={{ minWidth: 0 }}>
                       <div style={{ fontWeight: 600 }}>{c.name}</div>
                       <div className="dim" style={{ fontSize: "0.8rem" }}>
-                        {charityMeta(c.name, c.id).category} · {charityStatus(c) === "pending" ? "held until it connects" : charityStatus(c) === "solana" ? "paid in SOL" : "paid live"}
+                        {charityMeta(c.name, c.id).category} · {charityStatus(c, dw) === "collected" ? "forwarded in SOL" : charityStatus(c) === "pending" ? "held until it connects" : charityStatus(c) === "solana" ? "paid in SOL" : "paid live"}
                       </div>
                     </div>
                   </div>
@@ -295,7 +296,7 @@ export default function CreatePage() {
             <h2 style={{ fontSize: "1rem", marginBottom: 10 }}>What happens next</h2>
             <ol className="steps-list">
               <li>Your coin goes live instantly on a bonding curve: the price rises as people buy.</li>
-              <li>Every trade sends the charity its share straight away.</li>
+              <li>Every trade sets aside the charity&apos;s share on-chain, then it is forwarded to the charity in SOL.</li>
               <li>Your share adds up as creator rewards. Claim it from the top bar.</li>
               <li>At ~4.25 ETH raised, liquidity moves to Uniswap and the LP tokens are burned.</li>
             </ol>

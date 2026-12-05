@@ -1,6 +1,8 @@
 "use client";
 import { charityMeta } from "@/lib/charities";
-import { bytes32ToSolana, charityStatus, fmtEth, fmtUsd, short, type Charity } from "@/lib/utils";
+import { explorer } from "@/lib/config";
+import { useDonationWallet } from "@/lib/hooks";
+import { ZERO32, bytes32ToSolana, charityStatus, fmtEth, fmtUsd, short, type Charity } from "@/lib/utils";
 import { formatEther } from "viem";
 
 export function CharityLogo({ name, id = 0, size = 56 }: { name: string; id?: number; size?: number }) {
@@ -26,7 +28,9 @@ export default function CharityCard({
   action?: React.ReactNode;
 }) {
   const m = charityMeta(c.name, id);
-  const st = charityStatus(c);
+  const dw = useDonationWallet();
+  const st = charityStatus(c, dw);
+  const sol = c.solana !== ZERO32 ? bytes32ToSolana(c.solana) : "";
   return (
     <article className="c-card">
       <div className="c-banner" style={{ background: `linear-gradient(120deg, ${m.from}, ${m.to})` }}>
@@ -53,12 +57,21 @@ export default function CharityCard({
               <dd>{coins}</dd>
             </div>
           )}
-          <div>
-            <dt>Waiting</dt>
-            <dd>{fmtEth(c.held, 5)} ETH</dd>
-          </div>
+          {st !== "collected" && (
+            <div>
+              <dt>Waiting</dt>
+              <dd>{fmtEth(c.held, 5)} ETH</dd>
+            </div>
+          )}
         </div>
         <div className="c-foot">
+          {st === "collected" && (
+            <span className="pay sol" title="Collected in the Obsyd donation wallet, then forwarded to the charity's Solana address">
+              <span className="dot" />
+              <a href={explorer(`address/${c.wallet}`)} target="_blank" rel="noreferrer">Collected</a>
+              {sol && <> · forwarded to <a href={`https://solscan.io/account/${sol}`} target="_blank" rel="noreferrer">{short(sol)}</a></>}
+            </span>
+          )}
           {st === "live" && <span className="pay live"><span className="dot" />Paid live · {short(c.wallet)}</span>}
           {st === "solana" && <span className="pay sol"><span className="dot" />Paid in SOL · {short(bytes32ToSolana(c.solana))}</span>}
           {st === "pending" && <span className="pay">Held on-chain until connected</span>}

@@ -7,7 +7,7 @@ const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',
   const bal = async a => BigInt(await provider.send('eth_getBalance',[a,'latest']));
   const [owner, platform, charity, alice, bob, carol] = await Promise.all([0,1,2,3,4,5].map(i=>provider.getSigner(i)));
   const dep = async (a,s,...x)=>{const c=await new ethers.ContractFactory(a.abi,a.bytecode,s).deploy(...x); await c.waitForDeployment(); return c;};
-  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress);
+  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress, ethers.ZeroAddress);
   const er = async (p,m)=>{ try { await (await p).wait(); assert(false,m);} catch { assert(true,m);} };
   const chs = await lp.getCharities();
   assert(chs.length===3 && chs[0].name==='Lung Cancer Foundation of America' && chs[2].name==='SAVE THE FROGS!', 'three seeded charities');
@@ -49,6 +49,15 @@ const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',
   await (await lp.applyDestination(1)).wait(); await (await lp.applyBridge()).wait();
   await (await lp.connect(alice).releaseDonations(1)).wait();
   assert(await mock.last() === sol && await mock.got() === ethers.parseEther('0.01'), 'held donations bridged to Solana recipient');
-  await (await lp.addCharity('New','https://n.org')).wait(); assert((await lp.charitiesCount())===4n, 'owner can add charity');
+  await (await lp.addCharity('New','https://n.org', ethers.ZeroHash)).wait(); assert((await lp.charitiesCount())===4n, 'owner can add charity');
+  // mode « wallet de dons » : les dons partent en direct vers le wallet de l'équipe
+  const lp2 = await dep(b.ObsydLaunchpad, owner, platform.address, ethers.ZeroAddress, carol.address);
+  const ch2 = await lp2.getCharities();
+  assert(ch2.length===3 && ch2.every(c => c.wallet===carol.address) && ch2[0].solana==='0xd2ad8fae6ac4708cee3401a0220ad4b9319703603ace2f4786cc53693ab69e35', 'donation wallet set on seeded charities, Solana kept as reference');
+  const cb = await bal(carol.address);
+  await (await lp2.connect(alice).createCoin(P({charityId:2}), {value: ethers.parseEther('1')})).wait();
+  assert(await bal(carol.address) - cb === ethers.parseEther('0.005'), 'donation paid live to the donation wallet');
+  await (await lp2.addCharity('Extra','https://e.org', ethers.ZeroHash)).wait();
+  assert((await lp2.getCharities())[3].wallet === carol.address, 'new charities also use the donation wallet');
   console.log('ALL GOOD');
 })().catch(e=>{console.error(e); process.exit(1);});

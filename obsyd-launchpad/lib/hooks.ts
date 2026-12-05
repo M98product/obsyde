@@ -246,3 +246,9 @@ export function holdersFrom(trades: TradeLog[]) {
     .map(([address, amount]) => ({ address: address as `0x${string}`, amount }))
     .sort((a, b) => (b.amount > a.amount ? 1 : -1));
 }
+
+/** Wallet de dons d'Obsyd (0x0 si chaque association a sa propre adresse). */
+export function useDonationWallet() {
+  const q = useReadContract({ ...lp, functionName: "donationWallet", query: { enabled: !!LAUNCHPAD } });
+  return q.data as `0x${string}` | undefined;
+}

@@ -11,7 +11,7 @@ import { CharityLogo } from "@/components/CharityCard";
 import { charityMeta } from "@/lib/charities";
 import { launchpadAbi, tokenAbi } from "@/lib/abi";
 import { LAUNCHPAD, explorer, robinhood } from "@/lib/config";
-import { holdersFrom, useCharities, useEthUsd, useTrades } from "@/lib/hooks";
+import { holdersFrom, useCharities, useDonationWallet, useEthUsd, useTrades } from "@/lib/hooks";
 import type { Coin, Meta } from "@/lib/utils";
 import { ZERO, charityStatus, fmtPrice, ago, errMsg, fmtEth, fmtTokens, fmtUsd, mcapEth, pct, priceEth, progress, short } from "@/lib/utils";
 
@@ -23,6 +23,7 @@ export default function CoinPage() {
   const token = (isAddress(params.address) ? params.address : undefined) as `0x${string}` | undefined;
   const ethUsd = useEthUsd();
   const { charities } = useCharities();
+  const dw = useDonationWallet();
   const [refresh, setRefresh] = useState(0);
   const [tab, setTab] = useState<"trades" | "holders">("trades");
   const [copied, setCopied] = useState(false);
@@ -258,7 +259,8 @@ export default function CoinPage() {
                 <div className="kv">
                   <span>Payout</span>
                   <span>
-                    {charityStatus(charity) === "live" ? <a href={explorer(`address/${charity.wallet}`)} target="_blank" rel="noreferrer">Live to {short(charity.wallet)} ↗</a>
+                    {charityStatus(charity, dw) === "collected" ? <a href={explorer(`address/${charity.wallet}`)} target="_blank" rel="noreferrer">Donation wallet, forwarded in SOL ↗</a>
+                      : charityStatus(charity) === "live" ? <a href={explorer(`address/${charity.wallet}`)} target="_blank" rel="noreferrer">Live to {short(charity.wallet)} ↗</a>
                       : charityStatus(charity) === "solana" ? "Sent in SOL, daily"
                       : "Held on-chain until connected"}
                   </span>

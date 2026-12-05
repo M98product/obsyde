@@ -8,7 +8,7 @@ const P = (o)=>Object.assign({name:'Test',symbol:'TEST',image:'https://x/i.png',
   const dep = async (a,s,...x)=>{const c=await new ethers.ContractFactory(a.abi,a.bytecode,s).deploy(...x); await c.waitForDeployment(); return c;};
   const UF = require('@uniswap/v2-core/build/UniswapV2Factory.json'); const W = require('@uniswap/v2-periphery/build/WETH9.json'); const R = require('@uniswap/v2-periphery/build/UniswapV2Router02.json');
   const uf = await dep(UF, owner, owner.address); const weth = await dep(W, owner); const router = await dep(R, owner, await uf.getAddress(), await weth.getAddress());
-  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, await router.getAddress());
+  const lp = await dep(b.ObsydLaunchpad, owner, platform.address, await router.getAddress(), ethers.ZeroAddress);
   await (await lp.proposeDestination(0, charity.address, ethers.ZeroHash)).wait();
   await provider.send('evm_increaseTime',[2*86400+5]); await provider.send('evm_mine',[]);
   await (await lp.applyDestination(0, {gasLimit: 300000})).wait();

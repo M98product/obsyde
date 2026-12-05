@@ -40,6 +40,7 @@ function Deploy() {
   const { data: wallet } = useWalletClient();
   const client = usePublicClient();
   const [platform, setPlatform] = useState("");
+  const [donation, setDonation] = useState("");
   const [router, setRouter] = useState(DEFAULT_ROUTER);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<Msg>(null);
@@ -49,6 +50,8 @@ function Deploy() {
     setMsg(null);
     const pw = platform.trim() || address!;
     if (!isAddress(pw)) return setMsg({ t: "err", m: "Invalid platform address." });
+    const dw = donation.trim() || address!;
+    if (!isAddress(dw)) return setMsg({ t: "err", m: "Invalid donation wallet address." });
     if (router && !isAddress(router)) return setMsg({ t: "err", m: "Invalid router address." });
     setBusy(true);
     try {
@@ -63,7 +66,7 @@ function Deploy() {
       const hash = await wallet!.deployContract({
         abi: launchpadAbi,
         bytecode: launchpadBytecode,
-        args: [pw as `0x${string}`, (router || "0x0000000000000000000000000000000000000000") as `0x${string}`],
+        args: [pw as `0x${string}`, (router || "0x0000000000000000000000000000000000000000") as `0x${string}`, dw as `0x${string}`],
         chain: robinhood,
         account: address!,
       });
@@ -83,11 +86,16 @@ function Deploy() {
     <div className="panel pad">
       <h3 style={{ marginBottom: 6 }}>1. Deploy the contract</h3>
       <p className="muted" style={{ fontSize: 14, lineHeight: 1.55, marginBottom: 18 }}>
-        The connected wallet becomes the launchpad owner. Three Donate.gg charities are added automatically, already connected to their Solana addresses (Lung Cancer Foundation of America, La Senda Verde Animal Refuge, SAVE THE FROGS!). Their donations are held in the contract until you connect the Solana bridge below. Cost: gas only.
+        The connected wallet becomes the launchpad owner. Three Donate.gg charities are added automatically (Lung Cancer Foundation of America, La Senda Verde Animal Refuge, SAVE THE FROGS!). Their share of every trade is sent live to the donation wallet below, and their Solana addresses are shown on the site so anyone can check what you forward. Cost: gas only.
       </p>
       <div className="field">
         <label>Wallet that receives the platform share, if any (empty = your connected wallet)</label>
         <input className="input mono" placeholder={address} value={platform} onChange={(e) => setPlatform(e.target.value)} />
+      </div>
+      <div className="field">
+        <label>Donation wallet: receives the charities&apos; share of every trade, which you then forward to them (empty = your connected wallet)</label>
+        <input className="input mono" placeholder={address} value={donation} onChange={(e) => setDonation(e.target.value)} />
+        <span className="dim" style={{ fontSize: 12 }}>It can be a brand-new, empty wallet: receiving ETH costs nothing. Only the wallet you are connected with pays the deployment gas.</span>
       </div>
       <div className="field">
         <label>Uniswap V2 Router02 on Robinhood Chain</label>
@@ -132,6 +140,7 @@ function Manage({ me }: { me: `0x${string}` }) {
   const isOwner = (ownerQ.data as string | undefined)?.toLowerCase() === me.toLowerCase();
 
   const shares = useShares();
+  const [newSol, setNewSol] = useState("");
   const [cs, setCs] = useState("");
   const [ps, setPs] = useState("");
   const [name, setName] = useState("");
@@ -182,15 +191,16 @@ function Manage({ me }: { me: `0x${string}` }) {
           <div className="panel pad">
             <h3 style={{ marginBottom: 6 }}>Add a charity</h3>
             <p className="muted" style={{ fontSize: 13, lineHeight: 1.5, marginBottom: 16 }}>
-              A new charity starts without an address: its donations are held in the contract until you connect its
-              receiving address below (with a 48-hour safety delay).
+              Its share of every trade goes to the donation wallet, and the site shows its Solana address so everyone can
+              check what you forward to it.
             </p>
             <div className="grid2">
               <div className="field"><label>Name</label><input className="input" value={name} onChange={(e) => setName(e.target.value)} /></div>
               <div className="field"><label>Website</label><input className="input" placeholder="https://" value={website} onChange={(e) => setWebsite(e.target.value)} /></div>
             </div>
-            <button className="btn primary" disabled={busy || !name}
-              onClick={() => send(() => writeContractAsync({ ...base, functionName: "addCharity", args: [name, website] }), `${name} added.`).then(() => { setName(""); setWebsite(""); })}>
+            <div className="field"><label>Charity&apos;s Solana address (for example from Donate.gg)</label><input className="input mono" placeholder="FBQ7…" value={newSol} onChange={(e) => setNewSol(e.target.value)} /></div>
+            <button className="btn primary" disabled={busy || !name || (!!newSol.trim() && !solanaToBytes32(newSol))}
+              onClick={() => send(() => writeContractAsync({ ...base, functionName: "addCharity", args: [name, website, (newSol.trim() ? solanaToBytes32(newSol)! : ZERO32) as `0x${string}`] }), `${name} added.`).then(() => { setName(""); setWebsite(""); setNewSol(""); })}>
               Add charity
             </button>
           </div>

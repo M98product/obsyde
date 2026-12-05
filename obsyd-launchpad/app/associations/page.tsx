@@ -2,16 +2,17 @@
 import { useState } from "react";
 import { useAccount, usePublicClient, useWriteContract } from "wagmi";
 import { launchpadAbi } from "@/lib/abi";
-import { LAUNCHPAD, robinhood } from "@/lib/config";
-import { useCharities, useEthUsd, useLatestCoins } from "@/lib/hooks";
+import { LAUNCHPAD, explorer, robinhood } from "@/lib/config";
+import { useCharities, useDonationWallet, useEthUsd, useLatestCoins } from "@/lib/hooks";
 import CharityCard from "@/components/CharityCard";
-import { charityStatus, errMsg, fmtEth } from "@/lib/utils";
+import { charityStatus, errMsg, fmtEth, short } from "@/lib/utils";
 
 export default function CharitiesPage() {
   const { charities, isLoading, refetch } = useCharities();
   const { coins } = useLatestCoins(500);
   const ethUsd = useEthUsd();
   const { isConnected } = useAccount();
+  const dw = useDonationWallet();
   const client = usePublicClient();
   const { writeContractAsync } = useWriteContract();
   const [busy, setBusy] = useState<number | null>(null);
@@ -43,14 +44,18 @@ export default function CharitiesPage() {
         <div>
           <h1>Charities</h1>
           <p className="lede" style={{ maxWidth: "60ch" }}>
-            Every donation is recorded on-chain. When a charity has a connected address, the contract pays it directly. Until
-            then, its donations are held in the contract, where nobody can touch them, and sent as soon as its address is connected.
+            Every donation is recorded on-chain. The charities&apos; share of each trade goes to the Obsyd donation wallet, and we
+            forward it to each charity&apos;s Solana address on Donate.gg. Both wallets are public, so anyone can check that everything is passed on.
           </p>
         </div>
         <dl className="stats">
           <div><dt>Total donated</dt><dd className="up">{fmtEth(total, 5)} ETH</dd></div>
-          <div><dt>Already sent</dt><dd>{fmtEth(sent, 5)} ETH</dd></div>
-          <div><dt>Held on-chain</dt><dd>{fmtEth(held, 5)} ETH</dd></div>
+          <div><dt>Collected</dt><dd>{fmtEth(sent, 5)} ETH</dd></div>
+          {dw && dw !== "0x0000000000000000000000000000000000000000" ? (
+            <div><dt>Donation wallet</dt><dd><a href={explorer(`address/${dw}`)} target="_blank" rel="noreferrer">{short(dw)} ↗</a></dd></div>
+          ) : (
+            <div><dt>Held on-chain</dt><dd>{fmtEth(held, 5)} ETH</dd></div>
+          )}
         </dl>
       </div>
 
@@ -70,7 +75,7 @@ export default function CharitiesPage() {
               coins={c.coins}
               ethUsd={ethUsd}
               action={
-                c.held > 0n && charityStatus(c) !== "pending" && isConnected ? (
+                c.held > 0n && !["pending", "collected"].includes(charityStatus(c, dw)) && isConnected ? (
                   <button className="btn sm" disabled={busy !== null} onClick={() => release(c.id)}>
                     {busy === c.id ? "Sending…" : "Send now"}
                   </button>
@@ -83,16 +88,16 @@ export default function CharitiesPage() {
 
       <div className="how" style={{ marginTop: "3rem", border: "1px solid var(--edge)", borderRadius: "var(--r-m)" }}>
         <div>
-          <h2>Paid live</h2>
-          <p>The charity has a Robinhood Chain wallet. Its share of every trade lands there instantly.</p>
+          <h2>1. Collected on every trade</h2>
+          <p>The charity&apos;s share of each trade is sent by the smart contract to the public Obsyd donation wallet, instantly.</p>
         </div>
         <div>
-          <h2>Paid in SOL</h2>
-          <p>The charity receives on Solana (through Donate.gg). Its donations are grouped and sent as SOL in daily batches through Relay, which keeps fees low.</p>
+          <h2>2. Forwarded in SOL</h2>
+          <p>We regularly bridge the collected ETH to Solana and send it as SOL to the charity&apos;s Donate.gg address.</p>
         </div>
         <div>
-          <h2>Held on-chain</h2>
-          <p>No address yet. Donations wait in the contract. Connecting an address takes 48 hours and is public.</p>
+          <h2>3. Checkable by anyone</h2>
+          <p>Every transfer in and out is public: follow the donation wallet on Blockscout and each charity&apos;s address on Solscan.</p>
         </div>
       </div>
     </div>
