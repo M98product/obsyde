@@ -5,7 +5,9 @@ import { useEffect, useRef, useState } from "react";
 import { useAccount, useBalance, useConnect, useDisconnect, usePublicClient, useSwitchChain, useWriteContract } from "wagmi";
 import { launchpadAbi } from "@/lib/abi";
 import { LAUNCHPAD, robinhood } from "@/lib/config";
-import { useEthUsd, useRewards } from "@/lib/hooks";
+import { useCharities, useEthUsd, useRewards } from "@/lib/hooks";
+import { charityMeta } from "@/lib/charities";
+import { CharityLogo } from "./CharityCard";
 import { errMsg, eth2usd, fmtEth, fmtUsd, short } from "@/lib/utils";
 
 export default function Header() {
@@ -18,11 +20,6 @@ export default function Header() {
   ];
   return (
     <>
-      <div className="beta" role="note">
-        <span>Beta. Memecoins are highly risky: only put in what you can afford to lose.</span>
-        <Link href="/associations">How donations work</Link>
-        <span className="right">Live on Robinhood Chain</span>
-      </div>
       <header className="header">
         <div className="wrap">
           <Link href="/" className="brand" aria-label="Obsyd, home">
@@ -31,11 +28,15 @@ export default function Header() {
             <span className="brand-sub">on Robinhood Chain</span>
           </Link>
           <nav className="nav">
-            {links.map((l) => (
-              <Link key={l.href} href={l.href} className={path === l.href ? "active" : ""}>
-                {l.label}
-              </Link>
-            ))}
+            {links.map((l) =>
+              l.href === "/associations" ? (
+                <CharitiesMenu key={l.href} active={path === l.href} />
+              ) : (
+                <Link key={l.href} href={l.href} className={path === l.href ? "active" : ""}>
+                  {l.label}
+                </Link>
+              )
+            )}
           </nav>
           <ConnectButton full />
         </div>
@@ -45,6 +46,45 @@ export default function Header() {
 }
 
 /** Photo de profil anonyme (silhouette neutre), identique pour tous les wallets. */
+function CharitiesMenu({ active }: { active: boolean }) {
+  const { charities } = useCharities();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const path = usePathname();
+  useEffect(() => setOpen(false), [path]);
+  useEffect(() => {
+    const close = (e: MouseEvent) => ref.current && !ref.current.contains(e.target as Node) && setOpen(false);
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+  return (
+    <div className="dd" ref={ref} onMouseEnter={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+      <button className={`dd-trigger${active ? " active" : ""}`} onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+        Charities <span className={`chev${open ? " up" : ""}`}>▾</span>
+      </button>
+      {open && (
+        <div className="dd-menu">
+          {charities.map((c, i) =>
+            c.active ? (
+              <Link key={i} href={`/associations#charity-${i}`} className="dd-item" onClick={() => setOpen(false)}>
+                <CharityLogo name={c.name} id={i} size={36} />
+                <span>
+                  <b>{c.name}</b>
+                  <span className="dd-sub">{charityMeta(c.name, i).category} · {fmtEth(c.donated, 4)} ETH donated</span>
+                </span>
+              </Link>
+            ) : null
+          )}
+          {charities.length === 0 && <div className="dd-empty">No charities yet.</div>}
+          <Link href="/associations" className="dd-all" onClick={() => setOpen(false)}>
+            See all charities <span>↗</span>
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function WalletDot({ size = 22 }: { address?: string; size?: number }) {
   return (
     <svg className="anon" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">

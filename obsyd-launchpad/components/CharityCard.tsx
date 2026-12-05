@@ -36,7 +36,7 @@ export default function CharityCard({
   const st = charityStatus(c, dw);
   const sol = c.solana !== ZERO32 ? bytes32ToSolana(c.solana) : "";
   return (
-    <article className="c-card">
+    <article className="c-card" id={`charity-${id}`}>
       <div className="c-banner" style={{ background: `linear-gradient(120deg, ${m.from}, ${m.to})` }}>
         <span className="c-cat">{m.category}</span>
       </div>
