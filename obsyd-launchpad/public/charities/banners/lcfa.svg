@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb6ff"/><stop offset=".55" stop-color="#8f8cff"/><stop offset="1" stop-color="#c79bff"/></linearGradient>
+    <radialGradient id="glow" cx=".78" cy=".2" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="lung" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#ffe3f1" stop-opacity=".85"/></linearGradient>
+  </defs>
+  <rect width="800" height="220" fill="url(#bg)"/>
+  <rect width="800" height="220" fill="url(#glow)"/>
+  <!-- soft waves -->
+  <path d="M0 170 C140 140 260 200 400 175 S660 140 800 165 V220 H0Z" fill="#fff" opacity=".14"/>
+  <path d="M0 195 C160 175 300 215 460 196 S700 178 800 192 V220 H0Z" fill="#fff" opacity=".18"/>
+  <!-- DNA helix -->
+  <g transform="translate(90 20)" stroke="#fff" stroke-linecap="round" fill="none" opacity=".6">
+    <path d="M20 0 C60 22 60 68 20 90 C-20 112 -20 158 20 180" stroke-width="5"/>
+    <path d="M20 0 C-20 22 -20 68 20 90 C60 112 60 158 20 180" stroke-width="5" opacity=".7"/>
+    <g stroke-width="3" opacity=".8"><line x1="0" y1="26" x2="40" y2="26"/><line x1="0" y1="64" x2="40" y2="64"/><line x1="0" y1="116" x2="40" y2="116"/><line x1="0" y1="154" x2="40" y2="154"/></g>
+  </g>
+  <!-- lungs -->
+  <g transform="translate(560 30)">
+    <path d="M80 10 V70 M80 70 C70 80 55 86 45 92 M80 70 C90 80 105 86 115 92" stroke="#fff" stroke-width="8" stroke-linecap="round" fill="none" opacity=".9"/>
+    <path d="M62 60 C30 50 6 90 4 130 C2 160 30 168 56 154 C70 146 72 120 70 95 Z" fill="url(#lung)"/>
+    <path d="M98 60 C130 50 154 90 156 130 C158 160 130 168 104 154 C90 146 88 120 90 95 Z" fill="url(#lung)"/>
+    <path d="M40 110 q10 -8 18 4 M120 110 q-10 -8 -18 4" stroke="#c9a7ff" stroke-width="3" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- sparkles & plus -->
+  <g fill="#fff">
+    <path d="M250 50 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5Z" opacity=".9"/>
+    <path d="M380 34 l3 8 8 3 -8 3 -3 8 -3 -8 -8 -3 8 -3Z" opacity=".75"/>
+    <path d="M720 150 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4Z" opacity=".8"/>
+    <g opacity=".6"><rect x="318" y="110" width="22" height="6" rx="3"/><rect x="326" y="102" width="6" height="22" rx="3"/></g>
+    <g opacity=".45"><rect x="180" y="140" width="16" height="5" rx="2.5"/><rect x="185.5" y="134.5" width="5" height="16" rx="2.5"/></g>
+    <circle cx="430" cy="150" r="5" opacity=".5"/><circle cx="150" cy="30" r="4" opacity=".5"/><circle cx="760" cy="40" r="6" opacity=".45"/>
+  </g>
+</svg>

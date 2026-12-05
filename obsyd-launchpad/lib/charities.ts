@@ -8,6 +8,7 @@ export type CharityMeta = {
   from: string; // dégradé de la bannière
   to: string;
   logo?: string; // photo de profil de l'association
+  banner?: string; // illustration de la bannière
 };
 
 const META: Record<string, CharityMeta> = {
@@ -20,6 +21,7 @@ const META: Record<string, CharityMeta> = {
     from: "#5aa9ff",
     to: "#8c7bff",
     logo: "/charities/lcfa.png",
+    banner: "/charities/banners/lcfa.svg",
   },
   "La Senda Verde Animal Refuge": {
     short: "Senda Verde",
@@ -30,6 +32,7 @@ const META: Record<string, CharityMeta> = {
     from: "#3ddc97",
     to: "#f5b95a",
     logo: "/charities/sendaverde.png",
+    banner: "/charities/banners/sendaverde.svg",
   },
   "SAVE THE FROGS!": {
     short: "Save The Frogs",
@@ -40,6 +43,7 @@ const META: Record<string, CharityMeta> = {
     from: "#9be15d",
     to: "#00c2a8",
     logo: "/charities/savethefrogs.png",
+    banner: "/charities/banners/savethefrogs.svg",
   },
 };
 

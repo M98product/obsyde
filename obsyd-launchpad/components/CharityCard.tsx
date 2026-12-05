@@ -37,7 +37,14 @@ export default function CharityCard({
   const sol = c.solana !== ZERO32 ? bytes32ToSolana(c.solana) : "";
   return (
     <article className="c-card" id={`charity-${id}`}>
-      <div className="c-banner" style={{ background: `linear-gradient(120deg, ${m.from}, ${m.to})` }}>
+      <div
+        className={`c-banner${m.banner ? " has-img" : ""}`}
+        style={{
+          background: m.banner
+            ? `url("${m.banner}") center / cover no-repeat, linear-gradient(120deg, ${m.from}, ${m.to})`
+            : `linear-gradient(120deg, ${m.from}, ${m.to})`,
+        }}
+      >
         <span className="c-cat">{m.category}</span>
       </div>
       <div className="c-body">
