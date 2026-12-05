@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Providers from "./providers";
 import Header from "@/components/Header";
+import ScrollFX from "@/components/ScrollFX";
 
 export const metadata: Metadata = {
   title: "Obsyd — the launchpad that gives",
@@ -23,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <Providers>
           <Header />
+          <ScrollFX />
           <main>{children}</main>
           <footer className="footer">
             <span>Obsyd, the charity launchpad on Robinhood Chain.</span>
