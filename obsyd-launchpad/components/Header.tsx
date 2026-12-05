@@ -153,6 +153,9 @@ export function ConnectButton({ full }: { full?: boolean }) {
     <div className="hdr-right">
       {LAUNCHPAD && (
         <span className="pill rewards" title="Creator rewards: your share of the fees on the coins you created">
+          <Link href={`/profile/${address}`} className="rw-pfp" aria-label="Your creator profile">
+            <WalletDot size={26} />
+          </Link>
           <span className="k">Creator rewards</span>
           <span className="mono">{fmtEth(rewards.claimable, 5)} ETH</span>
           <button disabled={claiming || rewards.claimable === 0n} onClick={claim}>
