@@ -230,7 +230,7 @@ export default function CoinPage() {
             <div className="split3" style={{ margin: "12px 0" }}>
               <div style={{ flex: coin.charityShare, background: "var(--lime)" }} />
               {coin.platformShare > 0 && <div style={{ flex: coin.platformShare, background: "#555" }} />}
-              <div style={{ flex: 10_000 - coin.charityShare - coin.platformShare, background: "#e9e9e2" }} />
+              <div style={{ flex: 10_000 - coin.charityShare - coin.platformShare, background: "var(--pink)" }} />
             </div>
             <div className="kv"><span>♥ Charity</span><span className="lime">{pct((coin.feeBps * coin.charityShare) / 10_000)}</span></div>
             {coin.platformShare > 0 && <div className="kv"><span>Platform</span><span>{pct((coin.feeBps * coin.platformShare) / 10_000)}</span></div>}

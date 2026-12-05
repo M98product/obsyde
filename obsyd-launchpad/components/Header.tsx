@@ -26,6 +26,7 @@ export default function Header() {
       <header className="header">
         <div className="wrap">
           <Link href="/" className="brand" aria-label="Obsyd, home">
+            <img src="/logo.svg" alt="" className="brand-heart" />
             <span className="mark">OBSYD</span>
             <span className="brand-sub">on Robinhood Chain</span>
           </Link>
@@ -49,12 +50,12 @@ export function WalletDot({ size = 22 }: { address?: string; size?: number }) {
     <svg className="anon" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
       <defs>
         <linearGradient id="anon-bg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#2a2a2f" />
-          <stop offset="1" stopColor="#151518" />
+          <stop offset="0" stopColor="#d6e6f5" />
+          <stop offset="1" stopColor="#b5cde4" />
         </linearGradient>
         <linearGradient id="anon-fg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#d9d9de" />
-          <stop offset="1" stopColor="#8b8b93" />
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="1" stopColor="#eaf3fb" />
         </linearGradient>
         <clipPath id="anon-clip"><circle cx="20" cy="20" r="20" /></clipPath>
       </defs>
@@ -63,7 +64,7 @@ export function WalletDot({ size = 22 }: { address?: string; size?: number }) {
         <circle cx="20" cy="15.5" r="7" fill="url(#anon-fg)" />
         <path d="M5 40c0-8.8 6.7-14.5 15-14.5S35 31.2 35 40z" fill="url(#anon-fg)" />
       </g>
-      <circle cx="20" cy="20" r="19.5" fill="none" stroke="rgba(255,255,255,.18)" />
+      <circle cx="20" cy="20" r="19.5" fill="none" stroke="rgba(11,42,74,.08)" />
     </svg>
   );
 }

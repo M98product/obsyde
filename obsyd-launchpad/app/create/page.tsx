@@ -242,7 +242,7 @@ export default function CreatePage() {
             <div className="row dim" style={{ fontSize: "0.8rem", marginTop: 6 }}><span>0.5%</span><span>2%</span></div>
             <div className="split-legend">
               <div><span className="sw" style={{ background: "var(--up)" }} />Charity<b>{pct(toCharity)}</b></div>
-              <div><span className="sw" style={{ background: "var(--text)" }} />You (creator rewards)<b>{pct(toCreator)}</b></div>
+              <div><span className="sw" style={{ background: "var(--pink)" }} />You (creator rewards)<b>{pct(toCreator)}</b></div>
               {toPlatform > 0 && <div><span className="sw" style={{ background: "#555" }} />Platform<b>{pct(toPlatform)}</b></div>}
             </div>
             <p className="dim" style={{ fontSize: "0.82rem", marginTop: 10 }}>

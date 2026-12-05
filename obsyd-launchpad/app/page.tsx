@@ -5,7 +5,6 @@ import { useMemo, useState } from "react";
 import { Avatar } from "@/components/CoinCard";
 import CharityCard, { CharityLogo } from "@/components/CharityCard";
 import { charityMeta } from "@/lib/charities";
-import Edges from "@/components/Edges";
 import FlowDiagram from "@/components/FlowDiagram";
 import { LAUNCHPAD } from "@/lib/config";
 import { useCharities, useCoinNames, useEthUsd, useLatestCoins, useShares, useTotals, useTrades } from "@/lib/hooks";
@@ -54,27 +53,39 @@ export default function Home() {
 
   return (
     <>
-      <section className="hero">
-        <Edges />
-        <div className="hero-mark">OBSYD</div>
-        <h1 className="tagline">
-          Every trade gives. <span className="dim">Your charity gets paid on-chain.</span>
-        </h1>
-        <p className="hero-sub">
-          Launch a coin on Robinhood Chain and pick a charity. On every buy or sell, {donationPct}% of the fees go to that
-          charity, collected on-chain and forwarded in SOL. The rest is yours as creator rewards.
-        </p>
-        <div className="hero-cta">
-          <Link href="/create" className="btn primary">Launch a coin</Link>
-          <a href="#board" className="btn">See the coins</a>
-        </div>
-        <dl className="hero-facts">
-          <div><dt>Donated</dt><dd>{usd(totals.donated)}</dd></div>
-          <div><dt>Volume</dt><dd>{usd(totals.volume)}</dd></div>
-          <div><dt>Coins launched</dt><dd>{totals.count.toString()}</dd></div>
-          <div><dt>Charities</dt><dd>{charities.filter((c) => c.active).length}</dd></div>
-        </dl>
-      </section>
+      <div className="hero-shell">
+        <section className="hero">
+          <div className="sky" aria-hidden="true">
+            <span className="cloud c1" /><span className="cloud c2" /><span className="cloud c3" /><span className="cloud c4" />
+            <img src="/logo.svg" alt="" className="float-heart h1" />
+            <img src="/logo.svg" alt="" className="float-heart h2" />
+            <img src="/logo.svg" alt="" className="float-heart h3" />
+          </div>
+          <h1 className="hero-title">
+            Every trade
+            <br />
+            gives back
+          </h1>
+          <p className="hero-sub">
+            Launch a coin on Robinhood Chain and pick a charity. On every buy or sell, {donationPct}% of the fees go to that
+            charity, collected on-chain and forwarded in SOL. The rest is yours as creator rewards.
+          </p>
+          <div className="hero-cta">
+            <Link href="/create" className="btn primary">Launch a coin <span className="arrow">↗</span></Link>
+            <a href="#board" className="btn glass">See the coins</a>
+          </div>
+          <dl className="hero-facts">
+            <div><dt>Donated</dt><dd>{usd(totals.donated)}</dd></div>
+            <div><dt>Volume</dt><dd>{usd(totals.volume)}</dd></div>
+            <div><dt>Coins</dt><dd>{totals.count.toString()}</dd></div>
+            <div><dt>Charities</dt><dd>{charities.filter((c) => c.active).length}</dd></div>
+          </dl>
+        </section>
+        <Link href="/associations" className="hero-corner">
+          <span className="corner-ico">↗</span>
+          <span><b>How donations work</b><br /><span className="muted">Charities</span></span>
+        </Link>
+      </div>
 
       <section className="how" aria-label="How it works">
         <div>
