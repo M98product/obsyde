@@ -17,6 +17,7 @@ export default function Header() {
     { href: "/create", label: "Create" },
     { href: "/leaderboard", label: "Leaderboard" },
     { href: "/associations", label: "Charities" },
+    { href: "/faq", label: "FAQ" },
   ];
   return (
     <>

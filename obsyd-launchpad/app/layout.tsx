@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main>{children}</main>
           <footer className="footer">
             <span>Obsyd, the charity launchpad on Robinhood Chain.</span>
-            <span>Liquidity migrates to Uniswap V2. LP tokens are burned.</span>
+            <span>Liquidity migrates to Uniswap V2. LP tokens are burned. <a href="/faq">FAQ</a></span>
             <span className="right">Memecoins are highly risky. Only put in what you can afford to lose.</span>
           </footer>
         </Providers>

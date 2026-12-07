@@ -22,6 +22,10 @@ const REVEAL = [
   ".rewards-box",
   ".grid > *",
   ".hero-facts",
+  ".faq-head",
+  ".faq-sec h2",
+  ".faq-item",
+  ".faq-cta",
   ".hero-corner",
 ].join(",");
 
