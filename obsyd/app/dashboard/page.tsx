@@ -3,6 +3,7 @@ import Link from "next/link";
 import { sol as inSol, usd } from "@/lib/client";
 import type { DevView } from "@/lib/views";
 import { NeedWallet, useApp, useLive } from "@/components/app";
+import { Banner } from "@/components/scene";
 import { Bones, Ico } from "@/components/bits";
 import { CoinLine } from "@/components/devs";
 
@@ -14,7 +15,7 @@ export default function Dashboard() {
   const d = data.dev, c = d.coin, all = [...(c ? [c] : []), ...d.projects];
   return (
     <div className="page">
-      <header className="pagehead"><div><h1>Dashboard</h1><p>{c ? `$${c.symbol} and everything paired with it.` : "Your coins will show up here."}</p></div><Link className="btn white" href="/launch">{c ? "Launch a project" : "Create your dev coin"}</Link></header>
+      <Banner k="reef" title="Dashboard" text={c ? `$${c.symbol} and everything paired with it.` : "Your coins will show up here."}><Link className="btn white" href="/launch">{c ? "Launch a project" : "Create your dev coin"}</Link></Banner>
       {!data.live && <p className="warn"><Ico k="info" />Solana does not answer right now, so market caps are missing.</p>}
       <dl className="tiles">
         <div><dt>Dev coin market cap</dt><dd>{usd(c?.mcap)}</dd><small>{c ? (c.bonded ? "Bonded" : `${Math.round(c.progress * 100)}% of its curve sold`) : "No dev coin yet"}</small></div>

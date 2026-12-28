@@ -22,6 +22,14 @@ const PATHS: Record<string, ReactNode> = {
   info: <><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 8h.01" /></>,
   trash: <path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12" />,
   image: <><rect x="4" y="4" width="16" height="16" rx="3" /><circle cx="9.5" cy="9.5" r="1.5" /><path d="m5 17 4.5-4.5 3 3L15 13l4 4" /></>,
+  home: <path fill="currentColor" d="m4 11 8-7 8 7v8a1 1 0 0 1-1 1h-4v-5h-6v5H5a1 1 0 0 1-1-1Z" />,
+  trophy: <><path fill="currentColor" d="M8 4h8v6a4 4 0 0 1-8 0Z" /><path d="M8 6H4.5c0 3 1.5 5 3.5 5M16 6h3.5c0 3-1.5 5-3.5 5M12 14v4M8.5 20h7" /></>,
+  launch: <><path fill="currentColor" d="M4 19 9.5 8h5L20 19Z" /><path d="M12 5V2.5M7.5 5.5 6 4M16.5 5.5 18 4" /></>,
+  dash: <path strokeWidth="3.4" d="M5.5 19v-6M12 19V6M18.5 19v-9" />,
+  fees: <><path fill="currentColor" d="M12 3s6.5 7 6.5 11.5a6.5 6.5 0 0 1-13 0C5.5 10 12 3 12 3Z" /></>,
+  pie: <><path fill="currentColor" d="M11 5a8 8 0 1 0 8 8h-8Z" /><path fill="currentColor" d="M14.5 3v6.5H21A6.5 6.5 0 0 0 14.5 3Z" /></>,
+  sound: <><path fill="currentColor" d="M5 9.5h3L12.5 6v12L8 14.5H5Z" /><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" /></>,
+  mute: <><path fill="currentColor" d="M5 9.5h3L12.5 6v12L8 14.5H5Z" /><path d="m16 10 4 4M20 10l-4 4" /></>,
   refresh: <><path d="M19 12a7 7 0 1 1-2.05-4.95" /><path d="M19 5v4h-4" /></>,
 };
 export const Ico = ({ k, size = 16 }: { k: string; size?: number }) => (

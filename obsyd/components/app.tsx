@@ -3,7 +3,9 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Told, WALLETS, ask, cut, inApp, signIn, walletOff } from "@/lib/client";
+import { setSound, sfx, soundOn } from "@/lib/sound";
 import { Copy, Ico, Mark, Modal, Pic } from "./bits";
+import { Find } from "./find";
 
 export type Me = { wallet: string | null; x: { id: string; handle: string; name: string; image: string | null } | null; id: string | null; coin: { mint: string; symbol: string; name: string; image: string | null } | null; projects: number; xOn: boolean; storage: boolean };
 type Ctx = { me: Me | null; ready: boolean; setMe: (m: Me) => void; refresh: () => Promise<void>; connect: (why?: string) => void; connectX: () => void; toast: (text: string, bad?: boolean) => void };
@@ -36,11 +38,24 @@ function BackFromX({ toast, refresh }: Pick<Ctx, "toast" | "refresh">) {
   return null;
 }
 
-const NAV = [["/leaderboard", "Leaderboard"], ["/launch", "Launch"], ["/dashboard", "Dashboard"], ["/fees", "Fees"], ["/wallets", "Wallets"], ["/portfolio", "Portfolio"]] as const;
+const NAV = [["/", "Home", "home"], ["/leaderboard", "Leaderboard", "trophy"], ["/launch", "Launch", "launch"], ["/dashboard", "Dashboard", "dash"], ["/wallets", "Wallets", "wallet"], ["/fees", "Creator fees", "fees"], ["/portfolio", "Portfolio", "pie"]] as const;
+const OWN = ["/dashboard", "/wallets", "/fees"];
+/** The bar of icons: a white thumb slides under the page one is on, and light follows the mouse along its edge. */
+function Dock({ path, wallet }: { path: string; wallet: boolean }) {
+  const at = NAV.findIndex(([to]) => to === (path.startsWith("/dev/") ? "/leaderboard" : path));
+  return (
+    <nav className="dock" aria-label="Main" onPointerMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); e.currentTarget.style.setProperty("--mx", e.clientX - r.left + "px"); }}>
+      <span className="thumb" style={{ transform: `translateX(${Math.max(0, at) * 100}%)`, opacity: at < 0 ? 0 : 1 }} aria-hidden="true" />
+      {NAV.map(([to, name, icon], i) => <Link key={to} href={to} aria-label={name} className={!wallet && OWN.includes(to) ? "dim" : undefined} aria-current={i === at ? "page" : undefined} onClick={() => sfx("tap")}><Ico k={icon} size={18} /><span className="tip" aria-hidden="true">{name}{!wallet && OWN.includes(to) ? ", needs your wallet" : ""}</span></Link>)}
+    </nav>
+  );
+}
 
 export function App({ children }: { children: ReactNode }) {
   const [me, setMe] = useState<Me | null>(null), [ready, setReady] = useState(false), [dialog, setDialog] = useState<string | null>(null), [menu, setMenu] = useState(false);
-  const [toasts, setToasts] = useState<{ id: number; text: string; bad: boolean }[]>([]), path = usePathname();
+  const [toasts, setToasts] = useState<{ id: number; text: string; bad: boolean }[]>([]), path = usePathname(), [find, setFind] = useState(false), [loud, setLoud] = useState(false);
+  const closeFind = useCallback(() => setFind(false), []);
+  useEffect(() => { setLoud(soundOn()); const key = (e: KeyboardEvent) => { if (e.key === "k" && (e.metaKey || e.ctrlKey)) { e.preventDefault(); setFind(true); } }; addEventListener("keydown", key); return () => removeEventListener("keydown", key); }, []);
   const refresh = useCallback(async () => { try { setMe(await ask<Me>("/api/me")); } catch {} setReady(true); }, []);
   useEffect(() => { refresh(); }, [refresh]);
   useEffect(() => setMenu(false), [path]);
@@ -57,9 +72,11 @@ export function App({ children }: { children: ReactNode }) {
       <a className="skip" href="#main">Skip to the page</a>
       <header className="top">
         <Link href="/" className="brand" aria-label="Obsyd, home"><Mark size={30} /><b>obsyd</b></Link>
-        <nav className="nav" aria-label="Main">{NAV.map(([to, name]) => <Link key={to} href={to} aria-current={path === to || (to === "/leaderboard" && path.startsWith("/dev/")) ? "page" : undefined}>{name}</Link>)}</nav>
+        <Dock path={path} wallet={!!me?.wallet} />
         <div className="acct">
-          {!ready ? <span className="btn ghost wait" aria-hidden="true">Connect</span> : !here ? <button type="button" className="btn white" onClick={() => connect()}>Connect</button> : (
+          <button type="button" className="round" aria-label={loud ? "Turn sounds off" : "Turn sounds on"} aria-pressed={loud} onClick={() => { setSound(!loud); setLoud(!loud); sfx("coin"); }}><Ico k={loud ? "sound" : "mute"} size={17} /></button>
+          <button type="button" className="round" aria-label="Find a dev" title="Find a dev (Ctrl K)" onClick={() => setFind(true)}><Ico k="search" size={17} /></button>
+          {!ready ? <span className="btn ghost wait" aria-hidden="true">Connect</span> : !here ? <button type="button" className="btn hot" onClick={() => connect()}>Connect<Mark size={20} /></button> : (
             <div className="menu-wrap">
               <button type="button" className="me" aria-haspopup="menu" aria-expanded={menu} onClick={() => setMenu((v) => !v)}>
                 <Pic src={me!.x?.image ?? me!.coin?.image} name={me!.x?.handle ?? me!.wallet ?? "?"} size={26} round /><span>{me!.x ? "@" + me!.x.handle : cut(me!.wallet)}</span><Ico k="down" size={14} />
@@ -83,7 +100,7 @@ export function App({ children }: { children: ReactNode }) {
         <p>Coins made here are memecoins. They can lose all their value. Nothing on this site is financial advice.</p>
         <nav aria-label="More"><Link href="/setup">Site status</Link><a href="https://pump.fun" target="_blank" rel="noopener noreferrer">pump.fun</a></nav>
       </footer>
-      <nav className="tabs" aria-label="Main, small screens">{NAV.map(([to, name]) => <Link key={to} href={to} aria-current={path === to ? "page" : undefined}>{name}</Link>)}</nav>
+      {find && <Find onClose={closeFind} />}
       {dialog !== null && <ConnectDialog why={dialog} onClose={() => setDialog(null)} />}
       <div className="toasts" aria-live="polite">{toasts.map((t) => <div key={t.id} className={"toast" + (t.bad ? " bad" : "")}>{t.text}</div>)}</div>
     </C.Provider>

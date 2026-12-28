@@ -5,6 +5,7 @@ import { ago, plural, pumpUrl, usd } from "@/lib/client";
 import type { DevView } from "@/lib/views";
 import { useApp, useLive } from "@/components/app";
 import { Bar, Bones, Copy, Empty, Ico, Pic } from "@/components/bits";
+import { Coin3D, SceneCanvas, tilt } from "@/components/scene";
 import { CoinLine, nameOf } from "@/components/devs";
 
 export default function DevPage({ params }: { params: Promise<{ id: string }> }) {
@@ -14,6 +15,7 @@ export default function DevPage({ params }: { params: Promise<{ id: string }> })
   const d = data.dev, c = d.coin, mine = me?.wallet === d.wallet, name = nameOf(d);
   return (
     <div className="page dev">
+      <div className="land"><SceneCanvas k={(["grove", "crater", "reef", "isles", "mill"] as const)[d.wallet.charCodeAt(5) % 5]} ground={0.86} at={0.72} /></div>
       <header className="devhead">
         <Pic src={d.x?.image ?? c?.image} name={name} size={84} round />
         <div className="txt">
@@ -28,9 +30,9 @@ export default function DevPage({ params }: { params: Promise<{ id: string }> })
       </header>
 
       {c ? (
-        <section className="devcoin-card">
+        <section className="devcoin-card" {...tilt}>
           <div className="left">
-            <Pic src={c.image} name={c.symbol} size={96} />
+            <Coin3D src={c.image} name={c.symbol} size={112} />
             <div className="txt"><small>Dev coin</small><h2>{c.name}</h2><p>${c.symbol} · launched {ago(c.t)}</p><Copy text={c.mint} label="Copy the address of the dev coin" /></div>
           </div>
           <dl className="facts">
