@@ -98,7 +98,7 @@ export function App({ children }: { children: ReactNode }) {
       <footer className="foot">
         <div><Mark size={22} /><span>Obsyd creates coins on pump.fun with your own wallet. It never holds your money or your keys.</span></div>
         <p>Coins made here are memecoins. They can lose all their value. Nothing on this site is financial advice.</p>
-        <nav aria-label="More"><Link href="/setup">Site status</Link><a href="https://pump.fun" target="_blank" rel="noopener noreferrer">pump.fun</a></nav>
+        <nav aria-label="More"><a href="https://x.com/Obsydb" target="_blank" rel="noopener noreferrer">X @Obsydb</a><Link href="/setup">Site status</Link><a href="https://pump.fun" target="_blank" rel="noopener noreferrer">pump.fun</a></nav>
       </footer>
       {find && <Find onClose={closeFind} />}
       {dialog !== null && <ConnectDialog why={dialog} onClose={() => setDialog(null)} />}

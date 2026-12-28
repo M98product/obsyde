@@ -136,7 +136,7 @@ function Deal({ start, wallet, usd: price, extra, onClose, onDone, next }: { sta
       setBorn(r.mint ?? cur.mint); setAt(null); sfx("live"); onDone();
     } catch (e) { const t = e as Told; setAt(null); setError({ text: t.message, again: !!(t.more?.again || t.more?.over), sig: t.more?.unsure ? t.more.sig : undefined }); }
   }
-  const post = `https://x.com/intent/post?${new URLSearchParams({ text: dev ? `My dev coin ${tick} is live on Obsyd.\n\nEvery coin I launch next is paired with it.\n\n` : `${tick} is live, paired with my dev coin $${q.pair?.symbol}.\n\n`, url: pumpUrl(born ?? q.mint) })}`;
+  const post = `https://x.com/intent/post?${new URLSearchParams({ text: dev ? `My dev coin ${tick} is live on @Obsydb.\n\nEvery coin I launch next is paired with it.\n\n` : `${tick} is live, paired with my dev coin $${q.pair?.symbol} on @Obsydb.\n\n`, url: pumpUrl(born ?? q.mint) })}`;
 
   return (
     <Modal title={born ? `${tick} is live` : `Create ${tick}`} onClose={at ? () => {} : onClose}>
