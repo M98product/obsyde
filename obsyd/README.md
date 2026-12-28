@@ -24,6 +24,12 @@ Un projet utilise le dev coin comme « quote mint ».
 | `/portfolio` | Les dev coins et projets détenus par un wallet |
 | `/setup` | État du site : stockage, Solana, X, sessions |
 
+## Le coin officiel (CA)
+
+Ouvre `obsyd/CA.txt` sur GitHub (icône crayon), colle l'adresse du coin et enregistre. Vercel redéploie tout seul, puis :
+le bouton « CA » en haut du site copie l'adresse, et le coin passe en première page, dans le classement et sur
+`/dev/Obsydb`. Le nom, l'image et le market cap sont lus sur Solana. Pour l'enlever, efface l'adresse.
+
 ## Lancer en local
 
 ```

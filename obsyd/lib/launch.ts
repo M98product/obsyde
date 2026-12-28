@@ -6,10 +6,11 @@
 import BN from "bn.js";
 import bs58 from "bs58";
 import { ComputeBudgetProgram, Keypair, PublicKey, TransactionMessage, VersionedTransaction, type TransactionInstruction } from "@solana/web3.js";
-import { NATIVE_MINT, TOKEN_2022_PROGRAM_ID, getAssociatedTokenAddressSync, getTokenMetadata } from "@solana/spl-token";
+import { NATIVE_MINT, TOKEN_2022_PROGRAM_ID, getAssociatedTokenAddressSync } from "@solana/spl-token";
 import { PUMP_SDK, bondingCurvePda, getBuyV3TokenAmountFromQuoteAmount, holderRewardsPda, CurveDepthExceededError, QuoteBondingCurveNotEligibleError, QuoteCurveAwaitingMigrationError, QuoteReservesOutOfRangeError, UnsupportedQuoteMintError } from "@pump-fun/pump-sdk";
 import { env } from "./env";
 import { Said, rpcWords } from "./http";
+import { readCoin } from "./official";
 import { addCoin, coinOf, devCoinOf, devCoinOfX, saveDev, slugOf, type Coin } from "./registry";
 import { seal, sign, unseal, verify, type Session } from "./session";
 import { cached, conn, forget, sdk } from "./solana";
@@ -206,20 +207,14 @@ async function finalize(session: Session, t: Ticket, sig: string): Promise<Coin>
 export async function linkCoin(session: Session, mintText: unknown): Promise<Coin> {
   const wallet = needWallet(session); let mint: PublicKey; try { mint = new PublicKey(String(mintText).trim()); } catch { throw new Said("This is not the address of a coin."); }
   const m = mint.toBase58(), known = await coinOf(m); if (known) { if (known.creator === wallet) return known; throw new Said("This coin already belongs to another dev here."); }
-  const [curveInfo, mintInfo] = await conn().getMultipleAccountsInfo([bondingCurvePda(mint), mint]).catch((e) => { throw new Said(rpcWords(e) ?? "Solana could not be read. Try again in a moment.", 502); });
-  const curve = curveInfo ? PUMP_SDK.decodeBondingCurveNullable(curveInfo) : null;
-  if (!curve || !mintInfo) throw new Said("This is not a pump.fun coin.");
+  const r = await readCoin(mint).catch((e) => { throw new Said(rpcWords(e) ?? "Solana could not be read. Try again in a moment.", 502); });
+  if (!r) throw new Said("This is not a pump.fun coin."); const { curve, coin: found } = r, { quote } = found, sol = !quote;
   if (curve.creator.toBase58() !== wallet) throw new Said(curve.isHolderReward ? "The fees of this coin go to its holders, so Solana no longer says who created it. It cannot be linked." : "This coin was created by another wallet. Sign in with the wallet that created it.", 403);
-  const sol = curve.quoteMint.equals(PublicKey.default) || curve.quoteMint.equals(NATIVE_MINT), quote = sol ? null : curve.quoteMint.toBase58();
   const mine = await devCoinOf(wallet, true); let kind: "dev" | "project";
   if (!mine) { if (!sol) throw new Said("Your dev coin comes first, and a dev coin is paired with SOL. This one is paired with another coin."); await who(session, "dev", wallet); kind = "dev"; }
   else if (quote === mine.mint) { await who(session, "project", wallet); kind = "project"; }
   else throw new Said(sol ? `This coin is paired with SOL, not with your dev coin $${mine.symbol}. Only coins paired with it are its projects.` : `This coin is not paired with your dev coin $${mine.symbol}.`);
-  let name = m.slice(0, 4) + "…" + m.slice(-4), symbol = "COIN", uri = "", image: string | null = null;
-  const t22 = mintInfo.owner.equals(TOKEN_2022_PROGRAM_ID);
-  if (t22) { const md = await getTokenMetadata(conn(), mint, "confirmed", TOKEN_2022_PROGRAM_ID).catch(() => null); if (md) { name = clean(md.name, 32) || name; symbol = clean(md.symbol, 13) || symbol; uri = md.uri; } }
-  if (/^https:\/\//.test(uri)) { try { const j = await (await fetch(uri, { signal: AbortSignal.timeout(6000) })).json(); if (typeof j.image === "string" && /^https:\/\//.test(j.image)) image = j.image; if (!t22) { name = clean(j.name, 32) || name; symbol = clean(j.symbol, 13) || symbol; } } catch {} }
-  const coin: Coin = { mint: m, kind, name, symbol, image, uri, creator: wallet, quote, program: mintInfo.owner.toBase58(), feeBps: Number(curve.creatorFeeBps.toString()), holders: false, xid: kind === "dev" ? session.x?.id ?? null : null, linked: true, sig: null, t: Date.now() };
+  const coin: Coin = { ...found, kind, xid: kind === "dev" ? session.x?.id ?? null : null, t: Date.now() };
   await addCoin(coin); await saveDev(wallet, session.x ?? undefined); forget("live:");
   return coin;
 }

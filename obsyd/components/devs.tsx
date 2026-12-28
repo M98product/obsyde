@@ -14,7 +14,7 @@ export function DevTable({ devs, from = 1 }: { devs: DevView[]; from?: number })
       {devs.map((d, i) => (
         <Link className="tr" role="row" key={d.wallet} href={`/dev/${d.id}`}>
           <span role="cell" className="who"><i className="rank">{from + i}</i><Pic src={d.x?.image ?? d.coin?.image} name={nameOf(d)} size={36} round /><span className="txt"><b>{nameOf(d)}</b><small>{d.x?.name && d.x.name !== d.x.handle ? d.x.name : cut(d.wallet)}</small></span></span>
-          <span role="cell" className="coin">{d.coin ? <><Pic src={d.coin.image} name={d.coin.symbol} size={24} /><b>${d.coin.symbol}</b></> : <small>No dev coin yet</small>}</span>
+          <span role="cell" className="coin">{d.coin ? <><Pic src={d.coin.image} name={d.coin.symbol} size={24} /><b>${d.coin.symbol}</b>{d.coin.mint === process.env.NEXT_PUBLIC_CA && <span className="pairtag">Official</span>}</> : <small>No dev coin yet</small>}</span>
           <span role="cell" className="num" data-label="Market cap">{usd(d.coin?.mcap)}</span>
           <span role="cell" className="num" data-label="Projects">{d.projects.length}{d.bonded ? <small> · {d.bonded} bonded</small> : null}</span>
           <span role="cell" className="num" data-label="Paired with it">{d.projects.length ? usd(d.paired) : "–"}</span>

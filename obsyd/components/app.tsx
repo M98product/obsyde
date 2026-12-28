@@ -40,6 +40,12 @@ function BackFromX({ toast, refresh }: Pick<Ctx, "toast" | "refresh">) {
 
 const NAV = [["/", "Home", "home"], ["/leaderboard", "Leaderboard", "trophy"], ["/launch", "Launch", "launch"], ["/dashboard", "Dashboard", "dash"], ["/wallets", "Wallets", "wallet"], ["/fees", "Creator fees", "fees"], ["/portfolio", "Portfolio", "pie"]] as const;
 const OWN = ["/dashboard", "/wallets", "/fees"];
+/** The address of the official coin, one click to copy it. Until it is out, says so. */
+function CaButton({ toast }: { toast: Ctx["toast"] }) {
+  const ca = process.env.NEXT_PUBLIC_CA ?? "", [done, setDone] = useState(false);
+  const copy = async () => { if (!ca) return toast("The Obsyd coin is not out yet. Its address will show here.."); try { await navigator.clipboard.writeText(ca); sfx("coin"); setDone(true); setTimeout(() => setDone(false), 1600); toast("CA copied"); } catch { toast(ca); } };
+  return <button type="button" className={"ca" + (ca ? "" : " soon") + (done ? " done" : "")} onClick={copy} aria-label={ca ? "Copy the address of the official Obsyd coin" : "Official Obsyd coin, not out yet"} title={ca || "Not out yet"}><b>CA</b><span>{ca ? cut(ca) : "soon"}</span>{ca && <Ico k={done ? "check" : "copy"} size={14} />}</button>;
+}
 /** The bar of icons: a white thumb slides under the page one is on, and light follows the mouse along its edge. */
 function Dock({ path, wallet }: { path: string; wallet: boolean }) {
   const at = NAV.findIndex(([to]) => to === (path.startsWith("/dev/") ? "/leaderboard" : path));
@@ -74,6 +80,7 @@ export function App({ children }: { children: ReactNode }) {
         <Link href="/" className="brand" aria-label="Obsyd, home"><Mark size={30} /><b>obsyd</b></Link>
         <Dock path={path} wallet={!!me?.wallet} />
         <div className="acct">
+          <CaButton toast={toast} />
           <button type="button" className="round" aria-label={loud ? "Turn sounds off" : "Turn sounds on"} aria-pressed={loud} onClick={() => { setSound(!loud); setLoud(!loud); sfx("coin"); }}><Ico k={loud ? "sound" : "mute"} size={17} /></button>
           <button type="button" className="round" aria-label="Find a dev" title="Find a dev (Ctrl K)" onClick={() => setFind(true)}><Ico k="search" size={17} /></button>
           {!ready ? <span className="btn ghost wait" aria-hidden="true">Connect</span> : !here ? <button type="button" className="btn hot" onClick={() => connect()}>Connect<Mark size={20} /></button> : (

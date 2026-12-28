@@ -1,6 +1,7 @@
 // What the pages ask for, put together from the registry and from Solana.
 import { liveOf, type Live } from "./market";
-import { allCoins, allDevs, slugOf, type Coin, type Dev } from "./registry";
+import { CA } from "./official";
+import { OFFICIAL, allCoins, allDevs, slugOf, type Coin, type Dev } from "./registry";
 import { solPrice } from "./solana";
 
 export type CoinView = Coin & { mcap: number | null; mcapSol: number | null; price: number | null; bonded: boolean; progress: number; found: boolean };
@@ -21,7 +22,7 @@ export async function devViews(): Promise<{ devs: DevView[]; sol: number | null;
   const by = new Map<string, Coin[]>(); for (const c of coins) by.set(c.creator, [...(by.get(c.creator) ?? []), c]);
   const known = new Map(devs.map((d) => [d.wallet, d]));
   const out: DevView[] = [...by].map(([wallet, list]) => {
-    const d = known.get(wallet) ?? { wallet, x: null, t: Math.min(...list.map((c) => c.t)) }, vs = list.map((c) => view(c, live.get(c.mint), usd));
+    const own = list.some((c) => c.mint === CA), was = known.get(wallet) ?? { wallet, x: null, t: Math.min(...list.map((c) => c.t)) }, d = own && !was.x ? { ...was, x: OFFICIAL } : was, vs = list.map((c) => view(c, live.get(c.mint), usd));
     const coin = vs.find((c) => c.kind === "dev") ?? null, projects = vs.filter((c) => c.kind === "project"), caps = vs.map((c) => c.mcap).filter((m): m is number => m != null);
     return { id: slugOf(d), wallet, x: d.x, t: d.t, coin, projects, total: vs.length, bonded: vs.filter((c) => c.bonded).length, top: caps.length ? Math.max(...caps) : null, paired: projects.some((p) => p.mcap != null) ? projects.reduce((s, p) => s + (p.mcap ?? 0), 0) : projects.length ? null : 0 };
   });
