@@ -23,7 +23,7 @@ export default function DevPage({ params }: { params: Promise<{ id: string }> })
           <p>{d.x?.name && d.x.name !== d.x.handle ? d.x.name + " · " : ""}{d.t ? `here since ${new Date(d.t).toLocaleDateString("en-US", { month: "long", year: "numeric" })}` : "dev"}{data.rank > 0 && c ? ` · #${data.rank} on the leaderboard` : ""}</p>
           <div className="chips">
             <Copy text={d.wallet} label="Copy the dev wallet" />
-            {d.x ? <a className="chip" href={`https://x.com/${d.x.handle}`} target="_blank" rel="noopener noreferrer"><Ico k="x" size={14} />X verified<Ico k="out" size={13} /></a> : <span className="chip dim"><Ico k="x" size={14} />X not connected</span>}
+            {d.x ? <a className="chip" href={`https://x.com/${d.x.handle}`} target="_blank" rel="noopener noreferrer"><Ico k="x" size={14} />{d.x.id === "official" ? "@" + d.x.handle : "X verified"}<Ico k="out" size={13} /></a> : <span className="chip dim"><Ico k="x" size={14} />X not connected</span>}
             <a className="chip" href={`https://pump.fun/profile/${d.wallet}`} target="_blank" rel="noopener noreferrer">pump.fun profile<Ico k="out" size={13} /></a>
           </div>
         </div>
@@ -33,7 +33,7 @@ export default function DevPage({ params }: { params: Promise<{ id: string }> })
         <section className="devcoin-card" {...tilt}>
           <div className="left">
             <Coin3D src={c.image} name={c.symbol} size={112} />
-            <div className="txt"><small>Dev coin</small><h2>{c.name}</h2><p>${c.symbol} · launched {ago(c.t)}</p><Copy text={c.mint} label="Copy the address of the dev coin" /></div>
+            <div className="txt"><small>{c.mint === process.env.NEXT_PUBLIC_CA ? "Official coin of Obsyd" : "Dev coin"}</small><h2>{c.name}</h2><p>${c.symbol} · launched {ago(c.t)}</p><Copy text={c.mint} label="Copy the address of the dev coin" /></div>
           </div>
           <dl className="facts">
             <div><dt>Market cap</dt><dd>{usd(c.mcap)}</dd></div>

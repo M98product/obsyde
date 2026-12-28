@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
-import { ago, usd } from "@/lib/client";
+import { ago, pumpUrl, usd } from "@/lib/client";
 import type { DevView } from "@/lib/views";
 import { useLive } from "@/components/app";
-import { Bones, Ico, Pic } from "@/components/bits";
+import { Bar, Bones, Copy, Ico, Pic } from "@/components/bits";
 import { DevTable, nameOf } from "@/components/devs";
 import { Pairing } from "@/components/pairing";
 import { Reel } from "@/components/reel";
-import { tilt } from "@/components/scene";
+import { Coin3D, tilt } from "@/components/scene";
 
 const STEPS = [
   ["Connect X and your wallet", "X says who you are. Your wallet makes the coin and receives the creator fees."],
@@ -20,6 +20,19 @@ const TOOLS = [
   ["/wallets", "wallet", "Wallets", "What each one holds of your coins", "#d0408f", "#ff9ccb"], ["/portfolio", "pie", "Portfolio", "The devs behind the coins you hold", "#6a45e0", "#b79bff"],
 ] as const;
 
+const CA = process.env.NEXT_PUBLIC_CA ?? "";
+/** The coin of the site itself, first on the page. Its address comes from CA.txt, the rest from Solana. */
+function OfficialCoin({ dev }: { dev?: DevView }) {
+  const c = dev?.coin;
+  return (
+    <section className="devcoin-card own" aria-label="The official coin of Obsyd" {...tilt}>
+      <div className="left"><Coin3D src={c?.image ?? "/logo-coin.svg"} name="Obsyd" size={112} /><div className="txt"><small>Official coin of Obsyd</small><h2>{c?.name ?? "Obsyd"}</h2>{c && <p>${c.symbol} · launched {ago(c.t)}</p>}<Copy text={CA} label="Copy the address of the official coin" /></div></div>
+      <dl className="facts"><div><dt>Market cap</dt><dd>{usd(c?.mcap)}</dd></div><div><dt>{c?.bonded ? "Curve" : "Curve sold"}</dt><dd>{!c ? "–" : c.bonded ? "Bonded" : <><Bar value={c.progress} /> {Math.round(c.progress * 100)}%</>}</dd></div></dl>
+      <div className="buy"><a className="btn white wide" href={pumpUrl(CA)} target="_blank" rel="noopener noreferrer">Buy on pump.fun<Ico k="out" /></a>{dev && <Link className="btn wide line" href={`/dev/${dev.id}`}>See its page</Link>}<p className="note">A coin can lose all its value.</p></div>
+    </section>
+  );
+}
+
 export default function Home() {
   const { data } = useLive<{ devs: DevView[] }>("/api/devs", 30_000);
   const devs = data?.devs ?? [], top = devs.filter((d) => d.coin).slice(0, 8);
@@ -27,6 +40,7 @@ export default function Home() {
   return (
     <div className="page home">
       <Reel />
+      {CA && <OfficialCoin dev={devs.find((d) => d.coin?.mint === CA)} />}
 
       <section className="sec">
         <header><h2>Top devs <span className="sub">Ranked by the market cap of their dev coin</span></h2>{devs.length > 0 && <Link className="more" href="/leaderboard">Full leaderboard<Ico k="right" size={14} /></Link>}</header>

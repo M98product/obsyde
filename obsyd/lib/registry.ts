@@ -1,5 +1,6 @@
 // The registry: which wallet is which dev, which X goes with it, and the coins launched or linked here.
 // A coin is written once and never changed, a dev only when its X is linked or unlinked.
+import { CA, officialCoin } from "./official";
 import { store } from "./store";
 import type { XUser } from "./session";
 
@@ -45,8 +46,8 @@ async function sync(force = false) {
   return m.busy;
 }
 
-export async function allCoins(force = false): Promise<Coin[]> { await sync(force); return [...mem().coins.values()].sort((a, b) => b.t - a.t); }
-export async function coinOf(mint: string): Promise<Coin | null> { await sync(); return mem().coins.get(mint) ?? (await store().get<Coin>("coins/" + mint)); }
+export async function allCoins(force = false): Promise<Coin[]> { const [own] = await Promise.all([officialCoin(), sync(force)]), l = [...mem().coins.values()].sort((a, b) => b.t - a.t); return own && !mem().coins.has(own.mint) ? [own, ...l] : l; }
+export async function coinOf(mint: string): Promise<Coin | null> { await sync(); if (mint === CA) { const own = await officialCoin(); if (own) return mem().coins.get(mint) ?? own; } return mem().coins.get(mint) ?? (await store().get<Coin>("coins/" + mint)); }
 export async function coinsBy(wallet: string, force = false): Promise<Coin[]> { return (await allCoins(force)).filter((c) => c.creator === wallet); }
 export async function devCoinOf(wallet: string, force = false): Promise<Coin | null> { return (await coinsBy(wallet, force)).find((c) => c.kind === "dev") ?? null; }
 export async function devCoinOfX(xid: string, force = false): Promise<Coin | null> { return (await allCoins(force)).find((c) => c.kind === "dev" && c.xid === xid) ?? null; }
@@ -75,10 +76,14 @@ export async function unlinkX(wallet: string) {
   await s.del("x/" + dev.x.id); dev.x = null; await s.set("devs/" + wallet, dev); mem().devs.set(wallet, dev);
 }
 
+/** The X account of the site itself. It goes with the official coin, on the word of whoever runs the site. */
+export const OFFICIAL: XUser = { id: "official", handle: "Obsydb", name: "Obsyd", image: null };
+
 /** The address of a dev on the site: its X handle when it has one, its wallet otherwise. */
 export const slugOf = (d: { wallet: string; x?: XUser | null }) => d.x?.handle ?? d.wallet;
 export async function devBySlug(slug: string): Promise<Dev | null> {
   const k = slug.replace(/^@/, "").toLowerCase(), devs = await allDevs();
+  const own = await officialCoin(); if (own && k === OFFICIAL.handle.toLowerCase()) return devs.find((d) => d.wallet === own.creator && d.x) ?? { wallet: own.creator, x: OFFICIAL, t: own.t };
   const hit = devs.find((d) => d.wallet === slug) ?? devs.find((d) => d.x?.handle.toLowerCase() === k); if (hit) return hit;
   // a wallet that launched here before it had a profile
   return (await allCoins()).some((c) => c.creator === slug) ? { wallet: slug, x: null, t: 0 } : null;
