@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ask, cut, isAddress, many, pct, sol as inSol, usd } from "@/lib/client";
 import { NeedWallet, useApp } from "@/components/app";
+import { Banner } from "@/components/scene";
 import { Bones, Copy, Ico, Pic } from "@/components/bits";
 
 type Kept = { address: string; label: string };
@@ -29,7 +30,7 @@ export default function Wallets() {
   const totalSol = rows.reduce((s, r) => s + r.sol, 0), totalWorth = rows.reduce((s, r) => s + r.worth, 0), money = (v: number) => (data?.sol ? usd(v * data.sol) : inSol(v));
   return (
     <div className="page">
-      <header className="pagehead"><div><h1>Wallets</h1><p>Your dev wallet and the ones you add, with what each holds of your coins. The list stays in this browser.</p></div><button type="button" className="btn" onClick={() => setN((k) => k + 1)}><Ico k="refresh" />Read again</button></header>
+      <Banner k="isles" title="Wallets" text="Your dev wallet and the ones you add, with what each holds of your coins. The list stays in this browser."><button type="button" className="btn" onClick={() => setN((k) => k + 1)}><Ico k="refresh" />Read again</button></Banner>
       <form className="addwallets" onSubmit={add}><label className="sr" htmlFor="aw">Wallet addresses</label><textarea id="aw" rows={2} value={text} onChange={(e) => setText(e.target.value)} placeholder="Paste one or several wallet addresses" spellCheck={false} /><button className="btn white" type="submit"><Ico k="plus" />Add</button></form>
       {error && <p className="warn"><Ico k="info" />{error}</p>}
       {!data ? !error && <Bones n={4} /> : (

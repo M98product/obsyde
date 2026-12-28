@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { ask, many, signTxs, sol as inSol, usd, type Told } from "@/lib/client";
 import { NeedWallet, useApp, useLive } from "@/components/app";
+import { Banner } from "@/components/scene";
 import { Bones, Empty, Ico, Pic } from "@/components/bits";
 
 type Fees = { sol: number | null; total: number; claimable: boolean; waiting: { mint: string | null; symbol: string; amount: number; sol: number | null }[]; coins: { mint: string; name: string; symbol: string; image: string | null; kind: string; holders: boolean; paidIn: string; rate: number | null; onCurve: number; onCurveSol: number | null; bonded: boolean }[] };
@@ -20,7 +21,7 @@ export default function FeesPage() {
   const money = (v: number | null) => (v == null ? "–" : data.sol ? usd(v * data.sol) : inSol(v));
   return (
     <div className="page">
-      <header className="pagehead"><div><h1>Creator fees</h1><p>What your coins earned and has not been claimed yet, read from Solana.</p></div></header>
+      <Banner k="mill" title="Creator fees" text="What your coins earned and has not been claimed yet, read from Solana." />
       <section className="claim">
         <div><small>Waiting for you</small><b>{money(data.total)}</b><span>{inSol(data.total)} in all</span></div>
         <ul>{data.waiting.length ? data.waiting.map((x) => <li key={x.symbol}><span>{x.mint ? "$" : ""}{x.symbol}</span><b>{x.mint ? many(x.amount) : inSol(x.amount)}</b>{x.mint && <small>{x.sol == null ? "" : inSol(x.sol)}</small>}</li>) : <li className="quiet">Nothing collected in your vault yet.</li>}</ul>

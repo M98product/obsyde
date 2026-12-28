@@ -4,17 +4,19 @@ import { useEffect, useState } from "react";
 import { cut, isAddress, many, pct, plural, usd } from "@/lib/client";
 import type { CoinView } from "@/lib/views";
 import { useApp, useLive } from "@/components/app";
+import { Banner } from "@/components/scene";
 import { Bones, Empty, Ico, Pic } from "@/components/bits";
 
 type Held = { mint: string; amount: number; value: number | null; share: number; coin: CoinView; dev: { id: string; wallet: string; x: { handle: string; image: string | null } | null; projects: number } };
 export default function Portfolio() {
   const { me, ready, connect } = useApp(), [typed, setTyped] = useState(""), [look, setLook] = useState<string | null>(null);
-  useEffect(() => { if (me?.wallet && !look) setLook(me.wallet); }, [me?.wallet]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { const w = new URLSearchParams(location.search).get("wallet"); if (w && isAddress(w)) setLook(w); }, []);
+  useEffect(() => { if (me?.wallet && !look && !new URLSearchParams(location.search).get("wallet")) setLook(me.wallet); }, [me?.wallet]); // eslint-disable-line react-hooks/exhaustive-deps
   const { data, error } = useLive<{ wallet: string; held: Held[] }>(look ? `/api/portfolio?wallet=${look}` : null, 30_000);
   const total = data?.held.reduce((s, h) => s + (h.value ?? 0), 0) ?? 0;
   return (
     <div className="page">
-      <header className="pagehead"><div><h1>Portfolio</h1><p>The dev coins and projects a wallet holds, and the devs behind them.</p></div></header>
+      <Banner k="grove" title="Portfolio" text="The dev coins and projects a wallet holds, and the devs behind them." />
       <form className="filters" onSubmit={(e) => { e.preventDefault(); if (isAddress(typed)) setLook(typed.trim()); }}>
         <label className="search"><Ico k="search" /><input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Look at any wallet: paste its address" aria-label="Wallet address" spellCheck={false} /></label>
         <button className="btn" disabled={!isAddress(typed)}>Look</button>

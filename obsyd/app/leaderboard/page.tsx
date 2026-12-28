@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { DevView } from "@/lib/views";
 import { useLive } from "@/components/app";
+import { Banner } from "@/components/scene";
 import { Bones, Empty, Ico } from "@/components/bits";
 import { DevTable } from "@/components/devs";
 
@@ -17,7 +18,7 @@ export default function Leaderboard() {
   }, [data, q, sort]);
   return (
     <div className="page">
-      <header className="pagehead"><div><h1>Leaderboard</h1><p>Every dev with a coin here, and what they shipped against it.</p></div></header>
+      <Banner k="grove" title="Leaderboard" text="Every dev with a coin here, and what they shipped against it." />
       <div className="filters">
         <label className="search"><Ico k="search" /><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a dev, a ticker or an address" aria-label="Search a dev, a ticker or an address" spellCheck={false} /></label>
         <label className="pick">Sort by<select value={sort} onChange={(e) => setSort(e.target.value)}>{SORTS.map(([v, n]) => <option key={v} value={v}>{n}</option>)}</select></label>

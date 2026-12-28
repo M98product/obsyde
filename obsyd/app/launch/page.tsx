@@ -3,7 +3,9 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Told, ask, cut, many, pct, pumpUrl, shrink, signTxs, sol as inSol, usd } from "@/lib/client";
 import { useApp, useLive } from "@/components/app";
-import { Copy, Ico, Mark, Modal, Pic } from "@/components/bits";
+import { Copy, Ico, Modal, Pic } from "@/components/bits";
+import { Coin3D, SceneCanvas } from "@/components/scene";
+import { sfx } from "@/lib/sound";
 
 type Draft = { name: string; symbol: string; image: string; text: string; x: string; web: string };
 type Quote = { ticket: string; tx: string; mint: string; kind: "dev" | "project"; name: string; symbol: string; image: string | null; pair: { symbol: string; mint: string } | null; feeBps: number; holders: boolean; cost: { make: number; fee: number; total: number } };
@@ -45,6 +47,7 @@ export default function Launch() {
   if (!ready) return <div className="page launch"><div className="card wait" /></div>;
   return (
     <div className="page launch" onDragOver={(e) => { if (e.dataTransfer.types.includes("Files")) { e.preventDefault(); setOver(true); } }} onDragLeave={() => setOver(false)} onDrop={(e) => { e.preventDefault(); setOver(false); take(e.dataTransfer.files?.[0]); }}>
+      <div className="land tall"><SceneCanvas k="crater" ground={0.5} at={0.82} /></div>
       <div className="card">
         {me?.coin && (
           <div className="seg" role="tablist" aria-label="What you launch">
@@ -54,7 +57,7 @@ export default function Launch() {
         {step === "have" ? (
           <div className="have">
             <h1>Your dev coin</h1><p className="lead">Every coin you launch next is paired with it.</p>
-            <Pic src={me!.coin!.image} name={me!.coin!.symbol} size={120} />
+            <Coin3D src={me!.coin!.image} name={me!.coin!.symbol} size={132} />
             <div className="names"><b>{me!.coin!.name}</b><span>${me!.coin!.symbol}</span></div>
             <button type="button" className="btn white wide" onClick={() => setTab("project")}>Launch a project</button>
             <div className="pairbtn"><Copy text={me!.coin!.mint} label="Copy the address of your dev coin" /><a className="chip" href={pumpUrl(me!.coin!.mint)} target="_blank" rel="noopener noreferrer">pump.fun<Ico k="out" size={13} /></a></div>
@@ -130,7 +133,7 @@ function Deal({ start, wallet, usd: price, extra, onClose, onDone, next }: { sta
       let r = await ask("/api/launch/send", { ticket: cur.ticket, tx: signed }); setAt("live");
       if (r.pending) r = await wait(cur.ticket, r.sig);
       if (r.failed) throw new Told(r.error, 409, { again: r.late });
-      setBorn(r.mint ?? cur.mint); setAt(null); onDone();
+      setBorn(r.mint ?? cur.mint); setAt(null); sfx("live"); onDone();
     } catch (e) { const t = e as Told; setAt(null); setError({ text: t.message, again: !!(t.more?.again || t.more?.over), sig: t.more?.unsure ? t.more.sig : undefined }); }
   }
   const post = `https://x.com/intent/post?${new URLSearchParams({ text: dev ? `My dev coin ${tick} is live on Obsyd.\n\nEvery coin I launch next is paired with it.\n\n` : `${tick} is live, paired with my dev coin $${q.pair?.symbol}.\n\n`, url: pumpUrl(born ?? q.mint) })}`;
@@ -139,7 +142,7 @@ function Deal({ start, wallet, usd: price, extra, onClose, onDone, next }: { sta
     <Modal title={born ? `${tick} is live` : `Create ${tick}`} onClose={at ? () => {} : onClose}>
       {born ? (
         <div className="born">
-          <Pic src={q.image} name={q.symbol} size={96} /><h2>{tick} is live</h2>
+          <Coin3D src={q.image} name={q.symbol} size={116} /><h2>{tick} is live</h2>
           <p className="lead">{dev ? "Your dev coin is on pump.fun. Every project you launch next is paired with it." : `It is on pump.fun, and it trades with $${q.pair?.symbol}.`}</p>
           <Copy text={born} label="Copy the address of the coin" />
           <FirstBuy mint={born} wallet={wallet} tick={tick} unit={dev ? "SOL" : "$" + q.pair!.symbol} dev={dev} />
