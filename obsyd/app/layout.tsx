@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: { default: "Obsyd: invest in the dev, not in every launch", template: "%s · Obsyd" },
   description: "One dev coin per dev, paired with every coin they ship next. Devs: connect X, launch yours, track every fee and every wallet.",
   openGraph: { type: "website", siteName: "Obsyd", title: "Obsyd: invest in the dev, not in every launch", description: "One dev coin per dev, paired with every coin they ship next." },
-  twitter: { card: "summary" },
+  twitter: { card: "summary", site: "@Obsydb" },
 };
 export const viewport: Viewport = { themeColor: "#1d191f", colorScheme: "dark" };
 

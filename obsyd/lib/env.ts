@@ -15,7 +15,6 @@ export const env = {
   onVercel: () => !!v("VERCEL"),
   /** Priority fee, in micro-lamports per compute unit. */
   priorityFee: () => Math.max(0, Math.min(5_000_000, Number(v("PRIORITY_FEE_MICROLAMPORTS") || 100_000) || 0)),
-  xHandle: () => v("NEXT_PUBLIC_X_HANDLE"),
 };
 
 /** The public address of the site: the one set by its owner, or the one the request came to. */
